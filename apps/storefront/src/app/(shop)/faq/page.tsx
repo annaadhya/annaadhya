@@ -16,9 +16,11 @@ export const metadata: Metadata = {
   },
 };
 
-/** Admin-managed FAQ entries (CMS slug "faq") override the built-in set when a
- *  published page doc exists. Categories unknown to the explorer's pill set are
- *  kept discoverable by bucketing them under "products" (never silently dropped). */
+/** Admin-managed FAQ entries (CMS slug "faq") override the built-in set only
+ *  when an admin explicitly saved them (`adminEdited`) — the boot-seeded mirror
+ *  of the shipped copy never hijacks the built-in explorer, matching the policy
+ *  pages' doctrine. Categories unknown to the explorer's pill set are kept
+ *  discoverable by bucketing them under "products" (never silently dropped). */
 const VALID_CATEGORIES = new Set<FaqCategoryId>([
   "orders",
   "shipping",
@@ -53,7 +55,9 @@ export default async function FaqPage() {
   const supportEmail = candidate && !/\.example$/i.test(candidate) ? candidate : null;
 
   const cmsEntries =
-    cmsPage && cmsPage.content.kind === "faq" ? cmsToFaqEntries(cmsPage.content.entries) : undefined;
+    cmsPage?.adminEdited && cmsPage.content.kind === "faq" && cmsPage.content.entries.length > 0
+      ? cmsToFaqEntries(cmsPage.content.entries)
+      : undefined;
 
   // Deletion doctrine: answer copy may mention a category that the owner later
   // deleted — those inline links degrade to plain text instead of 404ing.

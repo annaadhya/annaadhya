@@ -10,6 +10,9 @@
  *  - Unpublishing a built-in page makes the storefront fall back to its built-in
  *    default rendering; a custom page that is not published is a public 404.
  *  - Defaults are seeded lazily on first admin read — never overwriting edits.
+ *    Docs the admin has NOT edited (`adminEdited` false) are refreshed to the
+ *    shipped copy when it changes, so editor screens and CMS fall-backs show
+ *    the current shipped wording instead of a stale seed from an older deploy.
  */
 import { Inject, Injectable } from "@nestjs/common";
 import {
@@ -27,6 +30,18 @@ import { storefrontUrlForPage } from "./content-urls";
 import { pushRevalidate } from "./revalidate";
 
 const PAGE_ID_PREFIX = "page_";
+
+/** Key-sorted JSON so a Firestore round-trip (which reorders map keys
+ *  alphabetically) compares equal to the shipped definition. */
+function canonicalJson(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value ?? null);
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  const obj = value as Record<string, unknown>;
+  const keys = Object.keys(obj)
+    .filter((k) => obj[k] !== undefined)
+    .sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(obj[k])}`).join(",")}}`;
+}
 
 export function pageId(slug: string): string {
   return `${PAGE_ID_PREFIX}${slug}`;
@@ -55,13 +70,34 @@ function toPublicPage(doc: PageDoc): PublicPageDoc {
 export class PagesService {
   constructor(@Inject(DATA_CLIENT) private readonly data: DataClient) {}
 
-  /** Seed shipped defaults for built-in pages that have no doc yet.
-   *  Idempotent: existing docs (edited or not) are never touched. */
+  /** Seed shipped defaults for built-in pages that have no doc yet, and sync
+   *  docs the admin has never edited to the shipped copy. Admin-edited docs
+ *  (`adminEdited: true`) are never touched — an explicit admin save always
+ *  wins. Idempotent: unchanged docs are not rewritten. */
   async ensureDefaults(): Promise<void> {
     for (const def of BUILTIN_PAGES) {
       const id = pageId(def.slug);
       const existing = await this.data.get<PageDoc>(COLLECTIONS.pages, id);
-      if (existing) continue;
+      if (existing) {
+        if (existing.adminEdited === true) continue;
+        const stale =
+          existing.title !== def.title ||
+          existing.pageType !== def.pageType ||
+          canonicalJson(existing.content) !== canonicalJson(def.content) ||
+          canonicalJson(existing.seo ?? null) !== canonicalJson(def.seo ?? null);
+        if (!stale) continue;
+        const doc: PageDoc = {
+          ...existing,
+          title: def.title,
+          pageType: def.pageType,
+          content: def.content,
+          seo: def.seo,
+          updatedByName: "System sync (shipped default)",
+          updatedAt: Date.now(),
+        };
+        await this.data.set(COLLECTIONS.pages, id, doc, { isDemo: existing.isDemo });
+        continue;
+      }
       const now = Date.now();
       const doc: PageDoc = {
         id,

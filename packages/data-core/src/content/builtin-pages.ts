@@ -407,7 +407,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
     "pageType": "document",
     "content": {
       "kind": "document",
-      "lede": "How your order moves from our packing table to your doorstep — prepared within 2–3 working days, delivered anywhere in India in up to 7 days, with tracking you can actually open.",
+      "lede": "How your order moves from our packing table in Meerut, Uttar Pradesh to your doorstep — prepared within 2–3 working days, delivered anywhere in India in up to 7 days, with tracking you can actually open.",
       "sections": [
         {
           "id": "overview",

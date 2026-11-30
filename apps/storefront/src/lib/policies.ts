@@ -112,7 +112,7 @@ export const POLICIES: Record<string, PolicyDoc> = {
     shortLabel: "Shipping Policy",
     description:
       "How Annaadhya orders are prepared for dispatch, our up-to-7-day delivery promise across India, what shipping costs, and where to get help with a shipment.",
-    lede: "How your order moves from our packing table to your doorstep — prepared within 2–3 working days, delivered anywhere in India in up to 7 days, with tracking you can actually open.",
+    lede: "How your order moves from our packing table in Meerut, Uttar Pradesh to your doorstep — prepared within 2–3 working days, delivered anywhere in India in up to 7 days, with tracking you can actually open.",
     eyebrowTopic: "Shipping",
     updated: REVIEWED,
     help: {
