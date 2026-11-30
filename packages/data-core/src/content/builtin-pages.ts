@@ -289,7 +289,7 @@ const FAQ_PAGE: BuiltinPageDefault = {
       {
         "category": "orders",
         "question": "Can I change or cancel an order after placing it?",
-        "answer": "You can cancel an unpaid or not-yet-dispatched order from [your account](/account) or by [contacting us](/contact) with your order number; prepaid orders cancelled before dispatch are refunded in full to the original payment method within 5–7 working days (gateway processing times apply). For changes to items or the delivery address, reach out as early as you can — what's possible depends on how far the order has already gone."
+        "answer": "No — an order, once placed, cannot be cancelled or changed: payment confirmation sends it straight into packing. Please double-check your bag and delivery address before paying. If a payment didn't go through, no order exists and nothing is charged — simply order again. In the rare event we can't fulfil an order because of a stock or pricing mistake on our side, we cancel it ourselves and refund you in full within 7 days."
       },
       {
         "category": "orders",
@@ -299,7 +299,7 @@ const FAQ_PAGE: BuiltinPageDefault = {
       {
         "category": "shipping",
         "question": "Where can I find information about shipping and delivery?",
-        "answer": "Our [shipping & delivery policy](/policies/shipping) has the full detail. In short: orders dispatch within 2–3 working days of payment confirmation, delivery typically takes 3–7 working days after dispatch depending on your pincode, and any shipping charge — or the free-shipping threshold — is shown at checkout before you pay. If a pincode isn't serviceable, checkout tells you before payment."
+        "answer": "Our [shipping & delivery policy](/policies/shipping) has the full detail. In short: we deliver across India, orders are prepared for dispatch within 2–3 working days of payment confirmation, and delivery anywhere in India takes up to 7 days from payment confirmation. Any shipping charge — or the free-shipping threshold — is shown at checkout before you pay, and if a pincode isn't serviceable, checkout tells you before payment."
       },
       {
         "category": "shipping",
@@ -319,7 +319,7 @@ const FAQ_PAGE: BuiltinPageDefault = {
       {
         "category": "payments",
         "question": "How can I pay for my order?",
-        "answer": "Checkout offers online payment through our secure payment gateway (UPI, cards, net banking and wallets once Razorpay is live) and Cash on Delivery where it's enabled. Right now the store runs a simulated gateway in demo mode: orders complete end-to-end but no real money moves, and Razorpay switches on automatically once its API keys are configured. Card details are handled entirely by the gateway — we never see or store them."
+        "answer": "Checkout offers online payment through Razorpay, our secure payment gateway — UPI, cards, net banking and wallets — and Cash on Delivery where it's enabled. Card details are handled entirely by the gateway — we never see or store them. If a payment doesn't go through, no order is created and nothing is charged."
       },
       {
         "category": "payments",
@@ -354,12 +354,12 @@ const FAQ_PAGE: BuiltinPageDefault = {
       {
         "category": "returns",
         "question": "What is the return policy?",
-        "answer": "Because we sell food, returns are accepted only for genuine quality issues, damaged shipments or wrong items — not for change of mind on opened products. Contact us within 48 hours of delivery with your order number and photographs; approved returns are refunded fully, including shipping. The complete wording is in our [returns & refunds policy](/policies/returns)."
+        "answer": "We keep it honest: once a product is delivered, the sale is final — no returns, exchanges or replacements. The exceptions are genuine cases: a jar that arrives broken, transit damage, or a product that isn't what you ordered. Claim within 48 hours of delivery with your order number and photographs; approved claims are refunded in full, including shipping, within 7 days. The complete wording is in our [returns & refunds policy](/policies/returns)."
       },
       {
         "category": "returns",
         "question": "How can I ask about a refund?",
-        "answer": "Prepaid orders cancelled before dispatch are refunded in full to the original payment method within 5–7 working days (gateway processing times apply), and approved returns are refunded the same way, including shipping. To ask about a refund, [contact us](/contact) with your order number and what happened — we'll review it against the [returns policy](/policies/returns) and reply within one working day, Monday to Saturday."
+        "answer": "Refunds apply to approved genuine cases — a broken jar, transit damage or a wrong item — and are returned in full, including shipping, within 7 days of approval, to the original payment method (COD refunds, where enabled, go by bank transfer). To raise or ask about a refund, [contact us](/contact) with your order number and photographs of what arrived — we'll review it against the [returns policy](/policies/returns) and reply within one working day, Monday to Saturday."
       },
       {
         "category": "returns",
@@ -379,7 +379,7 @@ const FAQ_PAGE: BuiltinPageDefault = {
       {
         "category": "account",
         "question": "Do I need an account to shop?",
-        "answer": "No — guest checkout is available, so you can order without signing in. A free account still makes life easier: your address book, order history and courier tracking sit in one place under [Account](/account), which makes reordering and support quicker. You can create one from the [sign-in page](/account/login) whenever you like."
+        "answer": "Yes — checkout requires a free account, because your order history, courier tracking and after-sale support all hang off it. Signing up takes seconds: continue with Google, or register with an email and password on the [sign-in page](/account/login). Your address book and orders then live in one place under [Account](/account), which makes reordering and support quicker."
       },
       {
         "category": "account",
@@ -407,7 +407,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
     "pageType": "document",
     "content": {
       "kind": "document",
-      "lede": "Find information about how orders are prepared for dispatch, how delivery information is shared, and where to look for help with a shipment.",
+      "lede": "How your order moves from our packing table to your doorstep — prepared within 2–3 working days, delivered anywhere in India in up to 7 days, with tracking you can actually open.",
       "sections": [
         {
           "id": "overview",
@@ -417,11 +417,11 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We currently ship across India. Every order is prepared after your payment is confirmed, and parcels leave us within **2–3 working days** — a window we publish openly rather than promise secretly."
+              "text": "We ship across India — and only India. Every order is prepared after your payment is confirmed, parcels leave us within **2–3 working days**, and delivery anywhere in the country takes **up to 7 days**. One window, published openly rather than promised secretly."
             },
             {
               "type": "paragraph",
-              "text": "Because these are natural pantry goods, we pack to withstand normal transit conditions. This policy explains how orders move from confirmation to your doorstep, what the delivery estimates mean, and what to do if something goes wrong."
+              "text": "Because these are natural pantry goods, we pack to withstand normal transit conditions. This policy explains how orders move from confirmation to your doorstep, what the delivery window means, and what to do if something goes wrong."
             },
             {
               "type": "cards",
@@ -429,8 +429,8 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
               "items": [
                 {
                   "icon": "clock",
-                  "title": "Honest Timelines",
-                  "text": "Delivery estimates are planning figures — guidance, not guarantees."
+                  "title": "Delivered in Up to 7 Days",
+                  "text": "Delivery anywhere in India takes up to 7 days from payment confirmation."
                 },
                 {
                   "icon": "package",
@@ -465,11 +465,11 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                 },
                 {
                   "title": "Preparation & Dispatch:",
-                  "text": "orders are dispatched within **2–3 working days** of payment confirmation."
+                  "text": "orders are prepared and handed to our courier partner within **2–3 working days** of payment confirmation."
                 },
                 {
-                  "title": "Cancellation Window:",
-                  "text": "you may cancel an unpaid or not-yet-dispatched order from your account page or by contacting support — the window closes when the parcel is dispatched."
+                  "title": "Review Before You Pay:",
+                  "text": "orders cannot be cancelled once placed — payment confirmation sends your parcel straight into preparation — so please double-check your bag and delivery address before paying."
                 }
               ],
               "icon": "check"
@@ -489,7 +489,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Delivery is handled by our courier partners. The windows below are the honest planning figures we publish — they depend on your pincode and carrier conditions."
+              "text": "One window governs every order: **up to 7 days from payment confirmation, anywhere in India**. Here is how that window is spent:"
             },
             {
               "type": "table",
@@ -503,11 +503,11 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                   "2–3 working days from payment confirmation"
                 ],
                 [
-                  "Carrier transit",
-                  "3–7 working days after dispatch, depending on your pincode"
+                  "Delivery, anywhere in India",
+                  "within up to 7 days of payment confirmation"
                 ]
               ],
-              "footnote": "*Estimates are a planning figure shown as guidance only, not a guarantee. They commence from dispatch, not from checkout."
+              "footnote": "*The 7-day window starts when your payment is confirmed, not when you begin checkout. Remote pincodes can occasionally take the full window — if a parcel looks stuck, contact us and we will follow it up with the courier partner."
             }
           ]
         },
@@ -519,7 +519,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We believe in honest, upfront pricing with no surprise fees at checkout. The figures below are read **live from the store's settings** — the same values that power the cart progress card and checkout, so this page can never drift from what you actually pay."
+              "text": "We believe in honest, upfront pricing with no surprise fees at checkout — and nothing extra to pay on delivery. The figures below are read **live from the store's settings** — the same values that power the cart progress card and checkout, so this page can never drift from what you actually pay."
             },
             {
               "type": "shippingTiers"
@@ -583,7 +583,8 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                   "title": "Parcels Not Arriving:",
                   "text": "if your parcel has not arrived within the estimated window, contact us with your order number and we will check with the courier partner."
                 }
-              ]
+              ],
+              "icon": "plain"
             }
           ]
         },
@@ -595,12 +596,12 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We honour the sanctity of food. Parcels are packed to withstand normal transit conditions, but rough handling can occasionally occur. If your parcel arrives damaged, here is the path we publish:"
+              "text": "We honour the sanctity of food. Parcels are packed to withstand normal transit conditions, but rough handling can occasionally occur — a broken jar, a leaking seal, or simply not the item you ordered. If your parcel arrives damaged or wrong, here is the path we publish:"
             },
             {
               "type": "steps",
               "title": "The 48-Hour Notification Protocol",
-              "intro": "If your parcel arrives damaged, contact us **within 48 hours of delivery** — this is the window our returns policy commits to:",
+              "intro": "If your parcel arrives broken, damaged or incorrect, contact us **within 48 hours of delivery** — this is the window our returns policy commits to:",
               "items": [
                 {
                   "label": "Step 01 • Document",
@@ -612,7 +613,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                 },
                 {
                   "label": "Step 03 • Resolution",
-                  "text": "Approved cases are refunded in full, including shipping — refunds are recorded through the original payment provider."
+                  "text": "Approved cases are refunded in full, including shipping — and the payment is returned within 7 days through the original payment provider."
                 }
               ]
             },
@@ -643,7 +644,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
       ]
     },
     "seo": {
-      "description": "How Annaadhya orders are prepared for dispatch, what delivery estimates mean, what shipping costs, and where to get help with a shipment."
+      "description": "How Annaadhya orders are prepared for dispatch, our up-to-7-day delivery promise across India, what shipping costs, and where to get help with a shipment."
     }
   },
   {
@@ -652,40 +653,40 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
     "pageType": "document",
     "content": {
       "kind": "document",
-      "lede": "Learn how to find information about returns, intact packaging, temperature-sensitive goods, and refund timelines for our single-origin harvests.",
+      "lede": "Our returns rule is simple and honest: we do not accept returns once a product is sold. The only exceptions are genuine problems — a broken jar, transit damage, or a product that is not what you ordered — and for those, we make it right.",
       "sections": [
         {
           "id": "overview",
           "eyebrow": "01 • Charter",
-          "title": "Overview & Food-Safety Commitment",
-          "toc": "1. Overview & Commitment",
+          "title": "Final Sale, With Honest Exceptions",
+          "toc": "1. Final Sale & Exceptions",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "These are food products, so our returns rules are built around **food safety first**. We accept returns only for genuine quality issues, damaged shipments or wrong items — and we say so plainly instead of hiding it in a footnote."
+              "text": "Every jar, pouch and hamper we sell is food. Once an order is delivered, the sale is **final** — we do not accept returns, exchanges or replacements as a general rule. We say this plainly rather than hiding it in a footnote."
             },
             {
               "type": "paragraph",
-              "text": "Cancellations work the other way around: while an order is unpaid or not yet dispatched, cancelling it is always available and painless."
+              "text": "The exceptions are for genuine problems, not preferences: if a jar arrives broken, a parcel arrives damaged, or the product is not what you ordered, we make it right — fully, and within clear timelines."
             },
             {
               "type": "cards",
               "cols": 3,
               "items": [
                 {
-                  "icon": "clock",
-                  "title": "48 Hours",
-                  "text": "Contact us with photographs within 48 hours of delivery for damage claims."
+                  "icon": "xCircle",
+                  "title": "Final Sale",
+                  "text": "Once delivered, orders cannot be returned, exchanged or replaced."
                 },
                 {
-                  "icon": "badgeCheck",
-                  "title": "Full Refund",
-                  "text": "Approved returns are refunded fully, including shipping."
+                  "icon": "circleCheck",
+                  "title": "Genuine Exceptions",
+                  "text": "Broken jars, transit damage and wrong items — claimed within 48 hours of delivery."
                 },
                 {
                   "icon": "wallet",
-                  "title": "5–7 Working Days",
-                  "text": "Refunds are recorded through the original payment provider."
+                  "title": "Refund in 7 Days",
+                  "text": "Approved claims are refunded in full, including shipping, within 7 days."
                 }
               ]
             }
@@ -694,37 +695,42 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
         {
           "id": "return-eligibility",
           "eyebrow": "02 • Standards",
-          "title": "Return Eligibility & Food Safety Standards",
-          "toc": "2. Eligibility & Food Safety",
+          "title": "What Counts as a Genuine Case",
+          "toc": "2. Genuine Cases",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "In compliance with basic food-safety logic — and out of respect for every customer who receives a parcel after yours — the following rules apply:"
+              "text": "Because these are food products, our exceptions are built around food safety — and around what we can honestly verify:"
             },
             {
               "type": "list",
               "items": [
                 {
-                  "title": "Quality issues, damage or wrong items:",
-                  "text": "these are exactly what returns exist for. Contact us within 48 hours of delivery with your order number and photographs."
+                  "title": "Broken or damaged in transit:",
+                  "text": "a jar cracked or shattered, a seal leaking, contents spilled — photograph it and claim within 48 hours of delivery."
                 },
                 {
-                  "title": "No change-of-mind returns on opened food:",
-                  "text": "we cannot accept returns for change of mind on opened food products — this protects every customer's food safety."
+                  "title": "Wrong or changed product:",
+                  "text": "you received an item different from the one you ordered — claim within 48 hours of delivery with a photograph."
                 },
                 {
-                  "title": "Approved returns:",
-                  "text": "refunded fully, including shipping."
+                  "title": "Everything else is final:",
+                  "text": "change of mind, taste preference, a duplicate order or a change of plans — no returns, exchanges or replacements."
                 }
               ],
               "icon": "check"
+            },
+            {
+              "type": "note",
+              "title": "Why no change-of-mind returns:",
+              "text": "once food has left our custody we cannot verify how it was stored or handled, and it cannot responsibly re-enter our stock. The rule protects every customer who receives a parcel after yours."
             }
           ]
         },
         {
           "id": "damaged-items",
           "eyebrow": "03 • Resolution",
-          "title": "Damaged, Defective, or Incorrect Items",
+          "title": "Damaged, Broken, or Incorrect Items",
           "toc": "3. Damaged or Incorrect Items",
           "blocks": [
             {
@@ -789,12 +795,12 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
         {
           "id": "refund-timelines",
           "eyebrow": "05 • Timelines",
-          "title": "Refund Review & Processing Timelines",
+          "title": "Refund Timelines",
           "toc": "5. Refund Timelines",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Refunds are recorded through the original payment provider. Depending on your bank, refunds reflect in **5–7 working days** — one honest window, not a menu of promises we cannot keep:"
+              "text": "When a genuine case is approved, your payment is returned — the full amount, including shipping — **within 7 days of approval**. Refunds are recorded through the original payment provider:"
             },
             {
               "type": "table",
@@ -807,42 +813,42 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                 [
                   "Prepaid (payment gateway)",
                   "Original payment method",
-                  "5–7 working days"
+                  "Within 7 days of approval"
                 ],
                 [
                   "Cash on delivery (when enabled)",
                   "Bank transfer to the account you nominate",
-                  "5–7 working days"
+                  "Within 7 days of approval"
                 ]
               ],
-              "footnote": "*Gateway processing times apply on top of our recording step. Prepaid orders cancelled before dispatch are refunded in full to the original payment method."
+              "footnote": "*The 7-day window is our commitment once a claim is approved; your bank can take a further day or two to post the credit on a statement."
             }
           ]
         },
         {
           "id": "cancellation",
           "eyebrow": "06 • Cancellation",
-          "title": "Order Cancellation Parameters",
-          "toc": "6. Cancellation Rules",
+          "title": "No Order Cancellations",
+          "toc": "6. No Cancellations",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We aim to dispatch quickly, so the cancellation window is real but bounded — here is exactly how it behaves:"
+              "text": "An order, once placed, **cannot be cancelled** — payment confirmation sends it straight into preparation for dispatch. We pack food-grade parcels quickly, so please review your bag and delivery address carefully before paying."
             },
             {
               "type": "list",
               "items": [
                 {
-                  "title": "Unpaid or not-yet-dispatched orders:",
-                  "text": "cancel any time from your account page, or by contacting support."
+                  "title": "Payment didn't go through?",
+                  "text": "then no order exists and nothing was charged — simply place the order again when you're ready."
                 },
                 {
-                  "title": "Prepaid orders cancelled before dispatch:",
-                  "text": "refunded in full to the original payment method within 5–7 working days."
+                  "title": "We made an error:",
+                  "text": "in the rare case of a stock or pricing mistake on our side, we cancel the order ourselves and refund you in full within 7 days."
                 },
                 {
-                  "title": "After dispatch:",
-                  "text": "the parcel is on its way — use the 48-hour damage path above if anything is wrong on arrival, or contact us and we will help."
+                  "title": "Something wrong on arrival:",
+                  "text": "the 48-hour genuine-case path above is your remedy — it exists precisely because cancellations do not."
                 }
               ],
               "icon": "check"
@@ -898,7 +904,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
       ]
     },
     "seo": {
-      "description": "Cancellation rules, when returns are accepted for food-safety reasons, how to raise a damaged-item claim within 48 hours, and how refunds are processed."
+      "description": "Sales are final once delivered — no returns, exchanges or replacements — except genuine cases like a broken jar or a wrong item, claimed within 48 hours and refunded within 7 days."
     }
   },
   {
@@ -907,7 +913,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
     "pageType": "document",
     "content": {
       "kind": "document",
-      "lede": "This document explains what information the Annaadhya storefront handles when you shop with us, why it is needed, and the choices you have.",
+      "lede": "This policy explains what information the Annaadhya storefront handles when you shop with us, why it is needed, which services process it, and the choices you have.",
       "sections": [
         {
           "id": "respect",
@@ -921,7 +927,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
             },
             {
               "type": "paragraph",
-              "text": "This policy is a draft pending business and legal review; the review markers you see on this page are deliberate, and the final version will be reviewed against applicable Indian law before launch."
+              "text": "We handle personal data under the principles of India's **Digital Personal Data Protection Act, 2023**: collected for a clear purpose, used only for that purpose, kept secure, and deleted when it is no longer needed."
             }
           ]
         },
@@ -948,6 +954,20 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
               ]
             },
             {
+              "type": "list",
+              "items": [
+                {
+                  "title": "Support conversations:",
+                  "text": "messages you send through the contact form are kept so we can answer you and keep a record of what was promised."
+                },
+                {
+                  "title": "Newsletter:",
+                  "text": "if you opt in, your email address is kept for occasional product news — and nothing else."
+                }
+              ],
+              "icon": "plain"
+            },
+            {
               "type": "note",
               "text": "We never store passwords. Sign-in is handled by Google Firebase Authentication — when you sign in with Google or by email, we receive your verified identifier and basic profile."
             }
@@ -971,6 +991,10 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                   "text": "to prevent fraud and keep accounts secure."
                 },
                 {
+                  "title": "Gift orders:",
+                  "text": "if you send a gift, the recipient's name, address and phone number are used only to deliver it — nothing more."
+                },
+                {
                   "title": "Occasional product news:",
                   "text": "only with your explicit opt-in — and you can opt out anytime from your account."
                 }
@@ -991,7 +1015,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "We share data only with the services that make the shop work: **payment gateways** (to process payments), **courier partners** (to deliver), and **infrastructure providers** (Firebase, hosting)."
+              "text": "We share data only with the services that make the shop work: **Razorpay** (to process payments), **Google Firebase** (accounts and business records), **our courier partners** (to deliver, booked through Shiprocket), and our **hosting providers**."
             },
             {
               "type": "paragraph",
@@ -1036,7 +1060,8 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                   "title": "Your sign-in session:",
                   "text": "handled by Firebase Authentication."
                 }
-              ]
+              ],
+              "icon": "plain"
             },
             {
               "type": "note",
@@ -1061,13 +1086,13 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
                 },
                 {
                   "icon": "wallet",
-                  "title": "Payment Gateway",
-                  "text": "Processes payments when live; today the store runs in sandbox demo mode until launch approval."
+                  "title": "Razorpay",
+                  "text": "Processes payments and holds your card, UPI or bank details — we never see them."
                 },
                 {
                   "icon": "truck",
                   "title": "Courier Partners",
-                  "text": "Receive the delivery details needed to bring a parcel to your door."
+                  "text": "Receive the delivery details needed to bring a parcel to your door; shipments are booked through Shiprocket."
                 }
               ]
             }
@@ -1098,7 +1123,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
             },
             {
               "type": "paragraph",
-              "text": "We describe our practices plainly instead of making security certifications we have not earned; the draft review before launch includes exactly these claims."
+              "text": "We describe our practices plainly instead of making security certifications we have not earned."
             }
           ]
         },
@@ -1167,7 +1192,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "This page is currently a **draft pending business and legal review** — the chips at the top say so on purpose. When the final wording is approved, the review date at the top of this page is where changes will be recorded."
+              "text": "If this policy changes in a way that matters, this page is where the change is recorded — and the review date at the top says when it last did."
             }
           ]
         },
@@ -1179,7 +1204,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Use the message form on our contact page for any privacy request — every enquiry is recorded and reviewed. Our official support address will be published there once the business confirms it."
+              "text": "Use the message form on our contact page for any privacy request — every enquiry is recorded and reviewed. Our current support address is published on the contact page."
             },
             {
               "type": "cta",
@@ -1192,7 +1217,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
       ]
     },
     "seo": {
-      "description": "What Annaadhya collects, how orders and support use it, which services process it, and the choices you have over your data."
+      "description": "What Annaadhya collects, how orders and support use it, which services process it — Razorpay, Google Firebase, our courier partners — and the choices you have over your data."
     }
   },
   {
@@ -1215,7 +1240,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
             },
             {
               "type": "paragraph",
-              "text": "This document is a draft pending business and legal review; the review markers on this page are deliberate and will be resolved before launch."
+              "text": "These terms, our Privacy Policy, our Shipping & Dispatch Policy and our Returns & Refunds Policy together form the rules of shopping with Annaadhya. Where the policies overlap, the more specific document governs its own subject."
             }
           ]
         },
@@ -1274,6 +1299,11 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
             {
               "type": "paragraph",
               "text": "Natural products vary batch to batch. Product pages state what is verified and what is pending verification — read them before ordering."
+            },
+            {
+              "type": "note",
+              "title": "Honey safety:",
+              "text": "raw honey is a natural food, but it should not be fed to infants under 12 months of age. Store it cool and dry; natural crystallisation is not spoilage."
             }
           ]
         },
@@ -1313,18 +1343,18 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "All prices are in **Indian Rupees** and include applicable taxes where stated. We may update prices; the price shown at checkout is the price you pay."
+              "text": "All prices are in **Indian Rupees**. The total shown at checkout — products plus shipping — is the final amount you pay; there is nothing extra to pay on delivery. We may update prices from time to time; the price shown at checkout is the price you pay."
             },
             {
               "type": "list",
               "items": [
                 {
                   "title": "Payments:",
-                  "text": "processed by our payment gateway partner; we do not store card details."
+                  "text": "processed by Razorpay, our payment gateway partner — UPI, cards, net banking and wallets. We do not see or store your card details."
                 },
                 {
-                  "title": "Sandbox honesty:",
-                  "text": "payments currently run in sandbox demo mode until launch approval — the storefront says so wherever it matters."
+                  "title": "Failed payments:",
+                  "text": "if a payment does not complete, no order is created and nothing is charged — your bag simply waits for you."
                 }
               ],
               "icon": "check"
@@ -1339,7 +1369,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Orders are dispatched within **2–3 working days** of payment confirmation, with delivery estimates of 3–7 working days after dispatch. The full detail — charges, complimentary tiers, tracking — lives in the Shipping & Dispatch Policy."
+              "text": "Orders are prepared for dispatch within **2–3 working days** of payment confirmation, and delivery anywhere in India takes **up to 7 days** from payment confirmation. The full detail — charges, complimentary tiers, tracking — lives in the Shipping & Dispatch Policy."
             },
             {
               "type": "note",
@@ -1350,16 +1380,16 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
         {
           "id": "cancellations-returns",
           "eyebrow": "08 • Remedies",
-          "title": "Cancellations, Returns & Claims",
+          "title": "Cancellations, Returns & Refunds",
           "toc": "8. Cancellations & Returns",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "You may cancel an unpaid or not-yet-dispatched order from your account page. Returns are accepted for genuine quality issues, damaged shipments or wrong items — contacted within 48 hours of delivery with photographs."
+              "text": "Orders cannot be cancelled once placed. Because we sell food, sales are final once delivered — returns, exchanges and replacements are not accepted, except genuine cases: a jar that arrives broken, transit damage, or a product that is not what you ordered, reported within 48 hours of delivery with photographs."
             },
             {
               "type": "paragraph",
-              "text": "Refund windows, cancellation parameters and the resolution procedure are set out in the Returns & Refunds Policy."
+              "text": "Approved claims are refunded in full, including shipping, and the payment is returned within 7 days. The complete wording is in the Returns & Refunds Policy."
             }
           ]
         },
@@ -1408,11 +1438,11 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "To the extent permitted by law, our liability for any claim relating to an order is limited to the order value. Nothing limits liability that cannot be limited by law."
+              "text": "To the extent permitted by law, our liability for any claim relating to an order is limited to the order value. Nothing in this clause limits liability that cannot lawfully be limited."
             },
             {
               "type": "paragraph",
-              "text": "**Draft flag:** the final strength and wording of this clause requires legal review before launch — it is marked in the launch checklist."
+              "text": "This limit applies to the extent permitted by applicable Indian law, including the protections the Consumer Protection Act, 2019 gives you as a consumer."
             }
           ]
         },
@@ -1436,11 +1466,11 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "These terms are governed by the laws of India; courts at **Meerut, Uttar Pradesh** have exclusive jurisdiction (to be confirmed by the business)."
+              "text": "These terms are governed by the laws of India, and the courts at **Meerut, Uttar Pradesh** have exclusive jurisdiction."
             },
             {
               "type": "note",
-              "text": "Draft flag: jurisdiction and dispute-resolution details are the business's decision to finalise with legal counsel — this page will not guess them."
+              "text": "Most disputes never reach that stage: start with the contact page, and a working day of honest conversation usually settles it."
             }
           ]
         },
@@ -1465,7 +1495,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
       ]
     },
     "seo": {
-      "description": "The ground rules for ordering from Annaadhya — accounts, orders, prices, payments, product information, liability and governing law."
+      "description": "The ground rules for ordering from Annaadhya — accounts, orders, prices, payments, no-cancellation and final-sale rules, liability and governing law."
     }
   }
 ];

@@ -200,7 +200,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
               <span className="flex items-center gap-1.5 rounded-lg bg-tertiary-fixed px-space-md py-space-sm">
                 <IconPenLine size={16} className="text-on-tertiary-fixed-variant" aria-hidden />
                 <span className="font-label-md text-label-md text-on-tertiary-fixed-variant">
-                  {cmsOwnsContent ? "Curated by the business" : "Draft pending business review"}
+                  {cmsOwnsContent ? "Curated by the business" : "Published by the business"}
                 </span>
               </span>
             </div>
@@ -319,7 +319,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
               </h2>
             </div>
             <p className="max-w-md text-body-sm text-on-surface-variant">
-              Every policy on this site is draft content pending business review — read them together for the full picture.
+              Every policy on this site is written and maintained by the business — read them together for the full picture.
             </p>
           </div>
           <div className="mt-space-lg grid grid-cols-1 gap-space-md md:grid-cols-3">

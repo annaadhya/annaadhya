@@ -4,9 +4,13 @@
  * Truth rules for every answer (see the site-wide honesty conventions):
  *  - Only claim what a published policy, the storefront, or admin-configured
  *    settings actually establish. Where the source is a policy, link it.
+ *  - Business rules set by the owner (2026-11): no cancellations once placed,
+ *    final sale on delivery — no returns/replacements except genuine cases
+ *    (broken jar, transit damage, wrong item) claimed within 48 hours, refunds
+ *    within 7 days of approval, delivery up to 7 days across India.
  *  - No invented emails, phone numbers, support hours, courier names,
- *    delivery guarantees, refund windows beyond the policy's own figures,
- *    certifications, or authentication methods we don't support.
+ *    refund windows beyond the policy's own figures, certifications, or
+ *    authentication methods we don't support.
  *  - Support email is rendered from admin settings (server-side, placeholder
  *    guarded) — never hardcoded here.
  *
@@ -48,7 +52,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   { id: "shipping", label: "Shipping & Delivery", heading: "Shipping & Delivery" },
   { id: "payments", label: "Payments", heading: "Payments & Transactions" },
   { id: "products", label: "Products", heading: "Products & Provenance" },
-  { id: "returns", label: "Returns & Refunds", heading: "Returns & Replacements" },
+  { id: "returns", label: "Returns & Refunds", heading: "Returns, Refunds & Cancellations" },
   { id: "gifts", label: "Gifts & Hampers", heading: "Gifts & Hampers" },
   { id: "account", label: "Account & Website", heading: "Account & Security" },
 ];
@@ -74,7 +78,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     category: "orders",
     question: "Can I change or cancel an order after placing it?",
     answer:
-      "You can cancel an unpaid or not-yet-dispatched order from [your account](/account) or by [contacting us](/contact) with your order number; prepaid orders cancelled before dispatch are refunded in full to the original payment method within 5–7 working days (gateway processing times apply). For changes to items or the delivery address, reach out as early as you can — what's possible depends on how far the order has already gone.",
+      "No — an order, once placed, cannot be cancelled or changed: payment confirmation sends it straight into packing. Please double-check your bag and delivery address before paying. If a payment didn't go through, no order exists and nothing is charged — simply order again. In the rare event we can't fulfil an order because of a stock or pricing mistake on our side, we cancel it ourselves and refund you in full within 7 days.",
   },
   {
     id: "orders-confirmation",
@@ -90,7 +94,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     category: "shipping",
     question: "Where can I find information about shipping and delivery?",
     answer:
-      "Our [shipping & delivery policy](/policies/shipping) has the full detail. In short: orders dispatch within 2–3 working days of payment confirmation, delivery typically takes 3–7 working days after dispatch depending on your pincode, and any shipping charge — or the free-shipping threshold — is shown at checkout before you pay. If a pincode isn't serviceable, checkout tells you before payment.",
+      "Our [shipping & delivery policy](/policies/shipping) has the full detail. In short: we deliver across India, orders are prepared for dispatch within 2–3 working days of payment confirmation, and delivery anywhere in India takes up to 7 days from payment confirmation. Any shipping charge — or the free-shipping threshold — is shown at checkout before you pay, and if a pincode isn't serviceable, checkout tells you before payment.",
   },
   {
     id: "shipping-track",
@@ -120,7 +124,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     category: "payments",
     question: "How can I pay for my order?",
     answer:
-      "Checkout offers online payment through our secure payment gateway (UPI, cards, net banking and wallets once Razorpay is live) and Cash on Delivery where it's enabled. Right now the store runs a simulated gateway in demo mode: orders complete end-to-end but no real money moves, and Razorpay switches on automatically once its API keys are configured. Card details are handled entirely by the gateway — we never see or store them.",
+      "Checkout offers online payment through Razorpay, our secure payment gateway — UPI, cards, net banking and wallets — and Cash on Delivery where it's enabled. Card details are handled entirely by the gateway — we never see or store them. If a payment doesn't go through, no order is created and nothing is charged.",
   },
   {
     id: "payments-failed",
@@ -173,14 +177,14 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     category: "returns",
     question: "What is the return policy?",
     answer:
-      "Because we sell food, returns are accepted only for genuine quality issues, damaged shipments or wrong items — not for change of mind on opened products. Contact us within 48 hours of delivery with your order number and photographs; approved returns are refunded fully, including shipping. The complete wording is in our [returns & refunds policy](/policies/returns).",
+      "We keep it honest: once a product is delivered, the sale is final — no returns, exchanges or replacements. The exceptions are genuine cases: a jar that arrives broken, transit damage, or a product that isn't what you ordered. Claim within 48 hours of delivery with your order number and photographs; approved claims are refunded in full, including shipping, within 7 days. The complete wording is in our [returns & refunds policy](/policies/returns).",
   },
   {
     id: "returns-refund",
     category: "returns",
     question: "How can I ask about a refund?",
     answer:
-      "Prepaid orders cancelled before dispatch are refunded in full to the original payment method within 5–7 working days (gateway processing times apply), and approved returns are refunded the same way, including shipping. To ask about a refund, [contact us](/contact) with your order number and what happened — we'll review it against the [returns policy](/policies/returns) and reply within one working day, Monday to Saturday.",
+      "Refunds apply to approved genuine cases — a broken jar, transit damage or a wrong item — and are returned in full, including shipping, within 7 days of approval, to the original payment method (COD refunds, where enabled, go by bank transfer). To raise or ask about a refund, [contact us](/contact) with your order number and photographs of what arrived — we'll review it against the [returns policy](/policies/returns) and reply within one working day, Monday to Saturday.",
   },
   {
     id: "returns-wrong-item",
@@ -212,7 +216,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     category: "account",
     question: "Do I need an account to shop?",
     answer:
-      "No — guest checkout is available, so you can order without signing in. A free account still makes life easier: your address book, order history and courier tracking sit in one place under [Account](/account), which makes reordering and support quicker. You can create one from the [sign-in page](/account/login) whenever you like.",
+      "Yes — checkout requires a free account, because your order history, courier tracking and after-sale support all hang off it. Signing up takes seconds: continue with Google, or register with an email and password on the [sign-in page](/account/login). Your address book and orders then live in one place under [Account](/account), which makes reordering and support quicker.",
   },
   {
     id: "account-access",
