@@ -207,13 +207,15 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                     </span>
                   </div>
                 </div>
-                {/* Floating quality stamp */}
+                {/* Floating quality stamp — circle sized so the longest
+                    stamp word ("Freshness Sealed") stays inside the round edge
+                    even after wrapping; text-center keeps wrapped lines inside */}
                 <div
-                  className="absolute -right-4 -top-4 flex h-16 w-16 rotate-6 flex-col items-center justify-center rounded-full bg-tertiary-fixed text-on-tertiary-fixed shadow-lg"
+                  className="absolute -right-4 -top-4 flex h-20 w-20 rotate-6 flex-col items-center justify-center rounded-full bg-tertiary-fixed text-on-tertiary-fixed shadow-lg"
                   aria-hidden
                 >
                   <IconShieldCheck size={18} />
-                  <span className="mt-0.5 text-[0.5rem] font-bold uppercase leading-none tracking-tight">
+                  <span className="mt-0.5 max-w-[3.5rem] text-center text-[0.5rem] font-bold uppercase leading-tight tracking-tight">
                     {editorial.stamp}
                   </span>
                 </div>
