@@ -603,7 +603,8 @@ export const settingsUpdateSchema = z.object({
     .object({
       metaTitle: z.string().trim().max(180).optional(),
       metaDescription: z.string().trim().max(320).optional(),
-      keywords: z.string().trim().max(2000).optional(),
+      // 3000 chars of comma-separated text ≈ 50 realistic keywords with headroom.
+      keywords: z.string().trim().max(3000).optional(),
     })
     .optional(),
 });

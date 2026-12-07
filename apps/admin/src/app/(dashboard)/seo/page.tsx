@@ -13,7 +13,7 @@
  *     site; pages that define their own metadata still win over these defaults.
  *   - keywords                    → <meta name="keywords"> on every page; product
  *     pages merge these with the product's own keywords (SEO Meta Keywords field in
- *     the product editor), de-duplicated, first spelling wins, capped at 30.
+ *     the product editor), de-duplicated, first spelling wins, capped at 50.
  */
 import { useEffect, useState } from "react";
 import { ApiError, apiGet, apiPost, can } from "@/lib/api";
@@ -68,7 +68,12 @@ export default function SeoPage() {
     setForm((f) => (f ? { ...f, [key]: value } : f));
   }
 
-  const keywords = splitKeywords(form?.keywords ?? "");
+  const rawKeywords = form?.keywords ?? "";
+  // What the storefront renders (capped at 50) plus the uncapped count, so the
+  // preview can warn when the list overflows the cap.
+  const keywords = splitKeywords(rawKeywords);
+  const enteredCount = splitKeywords(rawKeywords, Number.POSITIVE_INFINITY).length;
+  const overflowCount = enteredCount - keywords.length;
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -183,14 +188,14 @@ export default function SeoPage() {
           <CardBody className="space-y-4">
             <Field
               label="Keywords"
-              hint="Comma-separated, in order of importance. Duplicates are removed automatically; the storefront caps the list at 30."
+              hint="Comma-separated, in order of importance. Duplicates are removed automatically; the storefront caps the list at 50 — the numbered preview keeps count for you."
               className="md:col-span-2"
             >
               <Textarea
                 value={form.keywords}
                 onChange={(e) => update("keywords", e.target.value)}
                 rows={4}
-                maxLength={2000}
+                maxLength={3000}
                 placeholder="raw honey, wild forest honey, kesar saffron, mamra almonds, dry fruits, gift jars, natural sweetener, Meerut honey brand"
                 disabled={!canWrite}
               />
@@ -198,18 +203,32 @@ export default function SeoPage() {
             {keywords.length > 0 ? (
               <div>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/45">
-                  Live preview — {keywords.length} keyword{keywords.length === 1 ? "" : "s"} as rendered
+                  Live preview — {enteredCount} keyword{enteredCount === 1 ? "" : "s"} entered
+                  {overflowCount > 0 ? `, first ${keywords.length} rendered` : ""} — numbered in the order the
+                  storefront sends them
                 </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {keywords.map((k) => (
-                    <span
+                <ol className="grid gap-1.5 sm:grid-cols-2">
+                  {keywords.map((k, i) => (
+                    <li
                       key={k.toLowerCase()}
-                      className="rounded-full bg-surface-soft px-2.5 py-1 text-xs font-medium text-ink/80 ring-1 ring-ink/10"
+                      className="flex items-center gap-2 rounded-md bg-surface-soft px-2.5 py-1.5 ring-1 ring-ink/10"
                     >
-                      {k}
-                    </span>
+                      <span
+                        aria-hidden="true"
+                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/10 text-[10px] font-bold text-ink/60"
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0 truncate text-xs font-medium text-ink/80">{k}</span>
+                    </li>
                   ))}
-                </div>
+                </ol>
+                {overflowCount > 0 ? (
+                  <p className="mt-2 text-xs text-ink/45">
+                    The list is capped at 50 — the last {overflowCount} keyword{overflowCount === 1 ? " is" : "s are"}{" "}
+                    dropped when rendering. Keep the most important ones first.
+                  </p>
+                ) : null}
               </div>
             ) : (
               <p className="text-xs text-ink/45">

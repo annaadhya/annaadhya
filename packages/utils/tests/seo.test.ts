@@ -32,12 +32,12 @@ describe("splitKeywords", () => {
     ]);
   });
 
-  it("caps the list at the default 30 entries", () => {
-    const input = Array.from({ length: 40 }, (_, i) => `kw${i + 1}`).join(", ");
+  it("caps the list at the default 50 entries", () => {
+    const input = Array.from({ length: 60 }, (_, i) => `kw${i + 1}`).join(", ");
     const out = splitKeywords(input);
-    expect(out).toHaveLength(30);
+    expect(out).toHaveLength(50);
     expect(out[0]).toBe("kw1");
-    expect(out[29]).toBe("kw30");
+    expect(out[49]).toBe("kw50");
   });
 
   it("honours a custom cap", () => {

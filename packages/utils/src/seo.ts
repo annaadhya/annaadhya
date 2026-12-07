@@ -11,11 +11,11 @@
  *    "Raw Honey, raw honey" renders once as "Raw Honey".
  *  - Order is preserved (first occurrence wins) — the admin's order is the
  *    storefront's order.
- *  - Hard-capped at `cap` entries (default 30): search engines index only a
+ *  - Hard-capped at `cap` entries (default 50): search engines index only a
  *    small handful of keywords per page, and a huge list only dilutes them.
  *
  *  Blank / null input yields [] — callers treat that as "no keywords set". */
-export function splitKeywords(raw: string | null | undefined, cap = 30): string[] {
+export function splitKeywords(raw: string | null | undefined, cap = 50): string[] {
   if (!raw) return [];
   const seen = new Set<string>();
   const out: string[] = [];
