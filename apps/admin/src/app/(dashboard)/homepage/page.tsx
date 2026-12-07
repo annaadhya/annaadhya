@@ -94,13 +94,16 @@ interface HeroFormState {
   headline: string;
   headlineAccent: string;
   subcopy: string;
-  image: string;
+  /** Hero carousel images, in show order — 1–5 rows. 2+ rows render the
+   *  auto-advancing carousel on the storefront; 1 row keeps the plain photo. */
+  images: string[];
   ctaHref: string;
   ctaLabel: string;
 }
 
 const MAX_COLLECTION_ROWS = 12; // contracts: collections.items max(12)
 const MAX_TRUST_ROWS = 8; // contracts: trust.items max(8)
+const MAX_HERO_IMAGES = 5; // contracts: storefront.heroImages max(5)
 
 function newRowKey(): string {
   return `row${Math.random().toString(36).slice(2, 9)}`;
@@ -163,19 +166,29 @@ function docToForm(doc: HomepageDoc): HomepageFormState {
 }
 
 function settingsToHeroForm(doc: SettingsDoc): HeroFormState {
+  const list = (doc.storefront.heroImages ?? [])
+    .filter((u) => typeof u === "string" && u.trim())
+    .map((u) => u.trim());
+  // Legacy migration: a doc that only ever had the single heroImage shows it as
+  // row 1, so the owner's existing hero photo carries into the carousel on the
+  // next save without any manual re-entry.
+  const images = list.length > 0 ? list : doc.storefront.heroImage?.trim() ? [doc.storefront.heroImage.trim()] : [];
   return {
     headline: doc.storefront.heroHeadline ?? "",
     headlineAccent: doc.storefront.heroHeadlineAccent ?? "",
     subcopy: doc.storefront.heroSubcopy ?? "",
-    image: doc.storefront.heroImage ?? "",
+    images,
     ctaHref: doc.storefront.heroCtaHref ?? "",
     ctaLabel: doc.storefront.heroCtaLabel ?? "",
   };
 }
 
 function heroCardError(form: HeroFormState): string | null {
-  if (form.image.trim() && !isCmsImageUrl(form.image.trim())) {
-    return "Hero image URL must be absolute (https://…) or a site-rooted path (/…).";
+  for (const url of form.images) {
+    const v = url.trim();
+    if (v && !isCmsImageUrl(v)) {
+      return "Hero image URLs must be absolute (https://…) or a site-rooted path (/…).";
+    }
   }
   return null;
 }
@@ -305,7 +318,7 @@ export default function HomepagePage() {
     const validation = heroCardError(heroForm);
     if (validation) return void setHeroError(validation);
 
-    const image = heroForm.image.trim();
+    const images = heroForm.images.map((u) => u.trim()).filter(Boolean);
     setSavingSection("hero");
     try {
       const saved = await apiPost<SettingsDoc>("/admin/settings", {
@@ -313,7 +326,12 @@ export default function HomepagePage() {
           heroHeadline: heroForm.headline.trim(),
           heroHeadlineAccent: heroForm.headlineAccent.trim(),
           heroSubcopy: heroForm.subcopy.trim(),
-          ...(image ? { heroImage: image } : {}),
+          // The carousel list is always sent — deep-merge swaps arrays
+          // wholesale, so clearing every row also clears the storefront list.
+          // An emptied list additionally blanks the legacy single heroImage,
+          // otherwise a stale value would shadow the approved default photo.
+          heroImages: images,
+          ...(images.length === 0 ? { heroImage: "" } : {}),
           heroCtaHref: heroForm.ctaHref.trim(),
           ...(heroForm.ctaLabel.trim() ? { heroCtaLabel: heroForm.ctaLabel.trim() } : {}),
         },
@@ -616,13 +634,59 @@ export default function HomepagePage() {
                       disabled={heroFieldsDisabled}
                     />
                   </Field>
-                  <ImageField
-                    label="Hero image URL"
-                    value={heroForm.image}
-                    onChange={(next) => setHeroForm({ ...heroForm, image: next })}
-                    disabled={heroFieldsDisabled}
-                    hint="Blank = the approved hero photo"
-                  />
+                  <Field
+                    label="Hero images — up to 5, in show order"
+                    hint="1 image = the plain hero photo. 2–5 images = an auto-advancing carousel (changes every 5 seconds) with dot navigation inside the same arch frame. Clear every row to bring back the approved hero photo."
+                    className="md:col-span-2"
+                  >
+                    <div className="space-y-3">
+                      {heroForm.images.map((url, i) => (
+                        <div key={i} className="flex items-start gap-2">
+                          <div className="min-w-0 flex-1">
+                            <ImageField
+                              label={`Image ${i + 1}${i === 0 ? " (shown first)" : ""}`}
+                              value={url}
+                              onChange={(next) =>
+                                setHeroForm({
+                                  ...heroForm,
+                                  images: heroForm.images.map((u, j) => (j === i ? next : u)),
+                                })
+                              }
+                              disabled={heroFieldsDisabled}
+                            />
+                          </div>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="text-error hover:bg-error-container/40"
+                            aria-label={`Remove hero image ${i + 1}`}
+                            disabled={heroFieldsDisabled}
+                            onClick={() =>
+                              setHeroForm({ ...heroForm, images: heroForm.images.filter((_, j) => j !== i) })
+                            }
+                          >
+                            <IconTrash className="h-4 w-4" />
+                            Remove
+                          </Button>
+                        </div>
+                      ))}
+                      {heroForm.images.length < MAX_HERO_IMAGES ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          disabled={heroFieldsDisabled}
+                          onClick={() => setHeroForm({ ...heroForm, images: [...heroForm.images, ""] })}
+                        >
+                          <IconPlus className="h-4 w-4" />
+                          Add image{heroForm.images.length > 0 ? ` (${heroForm.images.length}/${MAX_HERO_IMAGES})` : ""}
+                        </Button>
+                      ) : (
+                        <p className="text-xs text-on-surface-variant">Maximum of {MAX_HERO_IMAGES} images reached.</p>
+                      )}
+                    </div>
+                  </Field>
                   <Field label="Hero subcopy" className="md:col-span-2" hint="Max 240 characters — blank renders the approved design subcopy">
                     <Textarea
                       value={heroForm.subcopy}

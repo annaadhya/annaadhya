@@ -154,6 +154,9 @@ export interface PublicStoreSettings {
     heroHeadlineAccent: string;
     heroSubcopy: string;
     heroImage?: string;
+    /** Hero carousel: up to 5 image URLs; 2+ render the auto-advancing
+     *  carousel (5s, dots), empty/missing keeps the single heroImage behaviour. */
+    heroImages?: string[];
     heroCtaHref: string;
     heroCtaLabel?: string;
   };

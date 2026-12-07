@@ -901,6 +901,10 @@ export interface SettingsDoc {
     heroHeadlineAccent: string;
     heroSubcopy: string;
     heroImage?: string;
+    /** Hero carousel: up to 5 image URLs (Admin → Homepage). 2+ entries render
+     *  the auto-advancing carousel (5s interval, dot navigation); an empty or
+     *  missing list keeps the single heroImage behaviour. */
+    heroImages?: string[];
     heroCtaHref: string;
     heroCtaLabel?: string;
     newsletterEnabled: boolean; // only when a compliant workflow exists
@@ -947,6 +951,9 @@ export interface PublicStoreSettings {
     heroHeadlineAccent: string;
     heroSubcopy: string;
     heroImage?: string;
+    /** Hero carousel: up to 5 image URLs; 2+ render the auto-advancing
+     *  carousel, empty/missing keeps the single heroImage behaviour. */
+    heroImages?: string[];
     heroCtaHref: string;
     heroCtaLabel?: string;
   };

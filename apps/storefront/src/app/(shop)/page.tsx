@@ -6,6 +6,7 @@ import { safeCategoryHref } from "@/lib/navigation-guard";
 import { formatINR, minVariantPricePaise } from "@/lib/format";
 import { ProductGrid } from "@/components/product-card";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { HeroCarousel } from "@/components/hero-carousel";
 import {
   IconArrowRight,
   IconAward,
@@ -118,7 +119,16 @@ export default async function HomePage() {
   // the admin can never publish a hollow half-line.
   const heroHeadlineAccent = sf?.heroHeadlineAccent?.trim() ?? "";
   const heroSubcopy = sf?.heroSubcopy?.trim() ?? "";
-  const heroImage = sf?.heroImage?.trim() ?? "";
+  // Hero carousel (Admin → Homepage): up to 5 owner-configured images. 2+ render
+  // the auto-advancing carousel inside the existing frame; the first image of a
+  // 1-image list, the legacy single heroImage and the approved default photo all
+  // keep the plain single-image markup below — nothing breaks, just swaps.
+  const heroImageList = (sf?.heroImages ?? [])
+    .filter((u): u is string => typeof u === "string" && u.trim().length > 0)
+    .map((u) => u.trim())
+    .slice(0, 5);
+  const heroCarouselImages = heroImageList.length >= 2 ? heroImageList : null;
+  const heroImage = heroImageList[0] ?? sf?.heroImage?.trim() ?? "";
   const heroCtaHref = safeCategoryHref(sf?.heroCtaHref?.trim() || "/shop", liveCategorySlugs, "/shop");
   const heroCtaLabel = sf?.heroCtaLabel?.trim() || "Shop All Products";
   const newsletterEnabled = sf?.newsletterEnabled ?? true;
@@ -249,9 +259,12 @@ export default async function HomePage() {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 {/* Background layered tile */}
                 <div className="absolute -inset-4 rotate-2 rounded-t-[140px] rounded-b-3xl bg-surface-container-high" aria-hidden />
-                {/* Arch-shaped luxury image frame */}
+                {/* Arch-shaped luxury image frame — unchanged; only the image
+                    inside it can now rotate (hero carousel, 2026-12-07) */}
                 <div className="relative overflow-hidden rounded-t-[130px] rounded-b-2xl bg-surface-container shadow-xl">
-                  {heroImage && !heroImage.startsWith("/") ? (
+                  {heroCarouselImages ? (
+                    <HeroCarousel images={heroCarouselImages} />
+                  ) : heroImage && !heroImage.startsWith("/") ? (
                     // Owner-configured external hero URL renders as-is (unoptimized);
                     // self-hosted paths below go through the next/image optimizer.
                     <img

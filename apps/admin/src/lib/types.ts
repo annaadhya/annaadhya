@@ -783,6 +783,8 @@ export interface SettingsDoc {
     heroHeadlineAccent: string;
     heroSubcopy: string;
     heroImage?: string;
+    /** Hero carousel list (Admin → Homepage): up to 5 image URLs. */
+    heroImages?: string[];
     heroCtaHref: string;
     heroCtaLabel?: string;
     newsletterEnabled: boolean;

@@ -394,6 +394,7 @@ export function defaultSettings(): SettingsDoc {
       heroHeadline: "",
       heroHeadlineAccent: "",
       heroSubcopy: "",
+      heroImages: [], // hero carousel — the owner fills up to 5 in Admin → Homepage
       heroCtaHref: "",
       heroCtaLabel: "",
       newsletterEnabled: true, // explicit footer signup + admin export = the compliant workflow

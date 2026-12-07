@@ -591,6 +591,11 @@ export const settingsUpdateSchema = z.object({
       heroHeadlineAccent: z.string().trim().max(120).optional(),
       heroSubcopy: z.string().trim().max(240).optional(),
       heroImage: z.string().trim().max(600).optional(),
+      // Hero carousel (2026-12-07): up to 5 image URLs. The list is replaced
+      // wholesale on save (deep-merge swaps arrays). 2+ entries render the
+      // auto-advancing carousel on the storefront; an empty/missing list keeps
+      // the single heroImage behaviour.
+      heroImages: z.array(z.string().trim().max(600)).max(5).optional(),
       heroCtaHref: z.string().trim().max(200).optional(),
       heroCtaLabel: z.string().trim().max(40).optional(),
       newsletterEnabled: z.boolean().optional(),

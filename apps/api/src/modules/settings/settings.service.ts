@@ -76,6 +76,11 @@ export class SettingsService {
         heroHeadlineAccent: s.storefront.heroHeadlineAccent ?? "",
         heroSubcopy: s.storefront.heroSubcopy ?? "",
         heroImage: s.storefront.heroImage ?? undefined,
+        // Hero carousel list — blank entries filtered; undefined keeps the
+        // single heroImage behaviour on the storefront.
+        heroImages: s.storefront.heroImages?.length
+          ? s.storefront.heroImages.filter((u) => typeof u === "string" && u.trim())
+          : undefined,
         heroCtaHref: s.storefront.heroCtaHref ?? "",
         heroCtaLabel: s.storefront.heroCtaLabel ?? undefined,
       },
