@@ -125,11 +125,40 @@ const PRUNE_DIRS = new Set([
   ".github", "test", "tests", "__tests__", "example", "examples",
   "docs", "doc", "coverage", ".nyc_output", ".vscode", ".idea",
 ]);
-// v14: also strip TypeScript sources shipped by packages (.ts/.tsx/.cts/.mts -
-// runtime Node never reads them; verified no package.json main points to .ts),
-// CI/config noise (.travis.yml/.gitlab-ci.yml/.circleci/.nycrc/.editorconfig/.flow
-// - verified all yml/yaml in the tree are CI configs) and repo meta files.
+// v15 FIX (admin reports 500 regression): the plain dir-name prune above used
+// to delete exceljs's RUNTIME code — its workbook engine ships under
+// lib/doc/, and "doc" was in this set. Every admin Excel export then 500'd in
+// production ("Cannot find module './doc/workbook'") while the whole test
+// suite stayed green, because tests resolve exceljs from the unpruned
+// workspace tree, not from this assembled dist. Directories in the set are
+// now pruned ONLY when their subtree holds nothing Node's require()/import()
+// can load (.js/.cjs/.mjs/.node/.wasm/.json) — pure-documentation dirs still
+// shrink the deploy copy, but runtime code in an unusually named directory
+// can never be deleted again. PRUNE_FILES needs no such guard: none of its
+// extensions (.md/.map/.d.ts/.ts/.yml/…) are resolvable require() targets.
+// v14 file-set note: also strips TypeScript sources shipped by packages
+// (.ts/.tsx/.cts/.mts - runtime Node never reads them; verified no
+// package.json main points to .ts), CI/config noise and repo meta files.
 const PRUNE_FILES = /\.md$|\.map$|\.d\.ts$|\.tsbuildinfo$|\.patch$|\.tgz$|^LICENSE|^AUTHORS|^\.eslintrc|^\.prettierrc|^\.babelrc|^\.jshintrc|\.npmignore$|\.tsx?$|\.cts$|\.mts$|\.nycrc$|\.editorconfig$|\.ya?ml$|\.flow$|^CONTRIBUTING|^CHANGELOG/i;
+const RUNTIME_HINT_RE = /\.(?:js|cjs|mjs|node|wasm|json)$/i;
+function subtreeHasRuntimeFile(dir) {
+  const stack = [dir];
+  while (stack.length > 0) {
+    const cur = stack.pop();
+    let entries;
+    try {
+      entries = readdirSync(cur, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const e of entries) {
+      if (e.isSymbolicLink()) continue; // sanitize pass already removed all symlinks
+      if (e.isFile() && RUNTIME_HINT_RE.test(e.name)) return true;
+      if (e.isDirectory()) stack.push(join(cur, e.name));
+    }
+  }
+  return false;
+}
 let pruned = 0;
 (function walk(d) {
   let entries;
@@ -141,7 +170,7 @@ let pruned = 0;
   for (const e of entries) {
     const p = join(d, e.name);
     if (e.isDirectory()) {
-      if (PRUNE_DIRS.has(e.name)) {
+      if (PRUNE_DIRS.has(e.name) && !subtreeHasRuntimeFile(p)) {
         rmSync(p, { recursive: true, force: true });
         pruned++;
         continue;
@@ -153,6 +182,25 @@ let pruned = 0;
     }
   }
 })(nm);
+
+// ---- Lazy-dependency smoke check (admin reports regression guard) ----
+// ReportsService lazily requires exceljs on the first export. When the prune
+// above broke it, the build still succeeded and only the deployed feature
+// 500'd. Requiring the dep from the assembled tree turns that class of
+// breakage into a loud build failure on the platform instead.
+const smoke = spawnSync(
+  process.execPath,
+  ["-e", "require('exceljs'); process.stdout.write('exceljs-ok')"],
+  { cwd: dist, encoding: "utf8", timeout: 60000 },
+);
+if (smoke.status !== 0 || !(smoke.stdout || "").includes("exceljs-ok")) {
+  console.error(
+    `[assemble-dist] exceljs smoke check FAILED against dist/node_modules — ` +
+      `the assembled runtime cannot load Excel exports:\n${smoke.stderr || smoke.stdout}`,
+  );
+  process.exit(1);
+}
+console.log("[assemble-dist] exceljs smoke check passed (require from dist/node_modules)");
 
 console.log(
   `[assemble-dist] dist/node_modules: ${readdirSync(nm).length} top-level entries, ` +

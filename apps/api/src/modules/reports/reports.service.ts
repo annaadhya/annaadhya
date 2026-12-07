@@ -163,6 +163,14 @@ export class ReportsService {
   /* ------------------------------ sheet helpers --------------------------- */
 
   private styleSheet(ws: ExcelJS.Worksheet, title: string, subtitle: string, isDemo: boolean): void {
+    // Column headers declared via ws.columns are materialised by ExcelJS on
+    // row 1 — where the title merge below would clobber them. Read them from
+    // the column definitions and write the header row explicitly at row 4
+    // (title / subtitle / blank / headers), so every sheet actually ships its
+    // column headers above the data.
+    const headers = (ws.columns ?? [])
+      .map((c) => (typeof c?.header === "string" ? c.header : ""))
+      .filter((h) => h.length > 0);
     ws.mergeCells(1, 1, 1, ws.columnCount || 8);
     const titleCell = ws.getCell(1, 1);
     titleCell.value = `${title}${isDemo ? " — DEMO DATA" : ""}`;
@@ -172,6 +180,9 @@ export class ReportsService {
     subCell.value =
       subtitle + (isDemo ? " (Demo records — not for financial use)" : "");
     subCell.font = { italic: true, size: 10, color: { argb: "FF666666" } };
+    for (let i = 0; i < headers.length; i++) {
+      ws.getCell(4, i + 1).value = headers[i];
+    }
     ws.getRow(4).font = { bold: true };
     ws.views = [{ state: "frozen", ySplit: 4 }];
   }
