@@ -383,6 +383,13 @@ export default async function ContactPage() {
                         className="font-semibold text-primary hover:underline"
                       >
                         gouravji059@gmail.com
+                      </a>{" "}
+                      ·{" "}
+                      <a
+                        href="tel:+919045079963"
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        +91 9045079963
                       </a>
                     </p>
                   </div>

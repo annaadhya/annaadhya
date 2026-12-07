@@ -931,7 +931,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
             },
             {
               "type": "paragraph",
-              "text": "The Annaadhya Products website is **owned and operated by Gourav Singhal** (business owner, Meerut, Uttar Pradesh, India), who is responsible for the personal data collected through it. Business, billing and privacy correspondence reaches the owner directly at **gouravji059@gmail.com**."
+              "text": "The Annaadhya Products website is **owned and operated by Gourav Singhal** (business owner, Meerut, Uttar Pradesh, India), who is responsible for the personal data collected through it. Business, billing and privacy correspondence reaches the owner directly at **gouravji059@gmail.com** or on **+91 9045079963**."
             }
           ]
         },
@@ -1208,7 +1208,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Use the message form on our contact page for any privacy request — every enquiry is recorded and reviewed. Written requests can also be emailed to the business owner, **Gourav Singhal**, at **gouravji059@gmail.com**."
+              "text": "Use the message form on our contact page for any privacy request — every enquiry is recorded and reviewed. Written requests can also be emailed to the business owner, **Gourav Singhal**, at **gouravji059@gmail.com**, or phoned through on **+91 9045079963**."
             },
             {
               "type": "cta",
@@ -1264,7 +1264,7 @@ const POLICY_PAGES: BuiltinPageDefault[] = [
             },
             {
               "type": "paragraph",
-              "text": "The legal contact address on record for business, billing, payment and payment-gateway correspondence is **gouravji059@gmail.com**."
+              "text": "The legal contact address on record for business, billing, payment and payment-gateway correspondence is **gouravji059@gmail.com**, and the owner's phone number on record is **+91 9045079963**."
             }
           ]
         },

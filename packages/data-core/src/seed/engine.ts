@@ -360,7 +360,7 @@ export function defaultSettings(): SettingsDoc {
       name: "Annaadhya Products",
       legalName: "Gourav Singhal", // business owner of Annaadhya Products — confirmed 2026-12-07
       supportEmail: "gouravji059@gmail.com", // legal owner email — confirmed 2026-12-07
-      supportPhone: "", // TODO(owner): add before launch
+      supportPhone: "+91 9045079963", // business owner phone — confirmed 2026-12-07
       addressLines: [],
       socialLinks: {},
       // Disabled by default: the strip shows the automatic free-shipping claim

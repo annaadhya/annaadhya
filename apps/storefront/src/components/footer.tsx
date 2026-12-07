@@ -143,10 +143,11 @@ export function Footer({
 
         {/* Founder credit + direct contact (2026-11-11). Email opens the mail
             client; the WhatsApp deep-link was removed on 2026-11-19 per the
-            owner — the email address is the only direct contact shown here.
-            2026-12-07: the legal owner of the business and the legal contact
-            email join the same footer strip, published for payment-gateway
-            verification. The business name itself is unchanged. */}
+            owner — the email address is the only direct support contact shown
+            here. 2026-12-07: the legal owner of the business and the legal
+            contact email join the same footer strip, published for
+            payment-gateway verification, along with the owner's phone number
+            (added 2026-12-07). The business name itself is unchanged. */}
         <div className="mt-space-md flex flex-col items-center gap-space-xs text-center text-label-sm text-umber-soft">
           <div className="flex flex-wrap items-center justify-center gap-x-space-md gap-y-space-xs">
             <span>Made with care by Kartik Kumar.</span>
@@ -163,6 +164,12 @@ export function Footer({
               <span aria-hidden>•</span>
               <a className="transition-colors hover:text-primary" href="mailto:gouravji059@gmail.com">
                 Legal contact: gouravji059@gmail.com
+              </a>
+            </span>
+            <span className="flex items-center gap-space-md">
+              <span aria-hidden>•</span>
+              <a className="transition-colors hover:text-primary" href="tel:+919045079963">
+                Legal phone: +91 9045079963
               </a>
             </span>
           </div>
