@@ -397,6 +397,19 @@ export class CatalogueService {
 
     for (const [idx, v] of dto.variants.entries()) {
       const prev = existingBySku.get(v.sku);
+      // Publish-revive guard: the admin console has no per-variant status control,
+      // so a variant row can only carry "archived" as inherited state — a previous
+      // product-level Archive, or a Duplicate of such a product. Saving the product
+      // as published must never leave its packs archived behind the scenes: the
+      // public listing skips products without a published variant, so the product
+      // would be invisible on the shop page while every console surface shows it
+      // as Live (2026-12-07: exactly that trap hid the Witch Honey products).
+      // Deliberate variant-level archiving is not reachable from any client —
+      // removing a pack means deleting its row, which omits it from the payload
+      // and archives it in the leftover sweep below. Draft variants keep their
+      // status: "Draft Staging" is an explicit console state.
+      const variantStatus =
+        dto.status === "published" && v.status === "archived" ? "published" : v.status;
       const variant: ProductVariantDoc = {
         id: prev?.id ?? `var_${slugify(v.sku)}`,
         productId: id,
@@ -405,7 +418,7 @@ export class CatalogueService {
         grams: v.grams,
         pricePaise: v.pricePaise,
         mrpPaise: v.mrpPaise,
-        status: v.status,
+        status: variantStatus,
         stockOnHand: v.stockOnHand ?? prev?.stockOnHand ?? 0,
         reservedQty: prev?.reservedQty ?? 0,
         lowStockThreshold: v.lowStockThreshold,
