@@ -2,7 +2,8 @@
 /**
  * VariantsTable — the design's "Variants & Tiered Pricing" section: an editable
  * heritage table (variant option, SKU, MRP strike, selling price, net weight,
- * stock pill) with add / duplicate / remove and DRAG-TO-REORDER. Editing is
+ * stock pill, per-variant publish status) with add / duplicate / remove and
+ * DRAG-TO-REORDER. Editing is
  * inline; prices are typed in RUPEES and converted once at submit (see product-form.tsx).
  *
  * Row order is the storefront display order: the submit loop stamps each row's
@@ -10,6 +11,7 @@
  * drags rows, the arrows cover keyboard/touch, both persist.
  */
 import { useState } from "react";
+import type { ProductStatus } from "@/lib/types";
 import type { VariantRow } from "./product-form";
 
 const GripIcon = () => (
@@ -110,7 +112,7 @@ export function VariantsTable({
       </div>
 
       <div className="mt-2 overflow-x-auto">
-        <table className="w-full min-w-[52rem] text-left">
+        <table className="w-full min-w-[58rem] text-left">
           <thead>
             <tr className="bg-surface-container-low text-on-surface-variant">
               <th className="label-eyebrow rounded-l-lg px-3 py-2.5">Variant Option</th>
@@ -119,13 +121,14 @@ export function VariantsTable({
               <th className="label-eyebrow px-3 py-2.5">Selling Price (₹)</th>
               <th className="label-eyebrow px-3 py-2.5">Net Wt. (g)</th>
               <th className="label-eyebrow px-3 py-2.5">Stock Units</th>
+              <th className="label-eyebrow px-3 py-2.5">Status</th>
               <th className="label-eyebrow rounded-r-lg px-3 py-2.5 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="text-body-sm text-on-surface">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="rounded-lg bg-surface-container-low px-3 py-4 text-sm text-on-surface-variant">
+                <td colSpan={8} className="rounded-lg bg-surface-container-low px-3 py-4 text-sm text-on-surface-variant">
                   No variants yet — add at least one sellable pack. Every variant needs its own SKU, price and stock.
                 </td>
               </tr>
@@ -293,6 +296,40 @@ export function VariantsTable({
                           className="h-6 w-12 rounded bg-surface-container-lowest px-1 text-center text-[11px] shadow-[0_0_0_1px_rgba(217,193,194,0.6)] focus:outline-none focus:shadow-[0_0_0_2px_#541620] disabled:opacity-60"
                         />
                       </label>
+                    </div>
+                  </td>
+                  {/* Publish status — per-pack visibility control. Two states only:
+                      Published packs are sellable everywhere on the storefront; Unpublished
+                      (stored as "draft") are hidden from the shop grid, product page and
+                      checkout while staying fully editable here. New packs default to
+                      Published. Legacy "archived" rows are surfaced as Unpublished at load. */}
+                  <td className="px-3 py-3">
+                    <div className="flex w-36 flex-col gap-1">
+                      <select
+                        aria-label={`Variant ${idx + 1} publish status`}
+                        value={row.status === "published" ? "published" : "draft"}
+                        disabled={!canWrite}
+                        onChange={(e) => patch(row.key, { status: e.target.value as ProductStatus })}
+                        className={`${cellInput} cursor-pointer`}
+                      >
+                        <option value="published">Published</option>
+                        <option value="draft">Unpublished</option>
+                      </select>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          row.status === "published"
+                            ? "bg-secondary-container text-on-secondary-container"
+                            : "bg-surface-container-high text-on-surface-variant"
+                        }`}
+                      >
+                        <span
+                          aria-hidden
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            row.status === "published" ? "bg-secondary" : "bg-outline"
+                          }`}
+                        />
+                        {row.status === "published" ? "Live on store" : "Hidden from store"}
+                      </span>
                     </div>
                   </td>
                   {/* Actions */}

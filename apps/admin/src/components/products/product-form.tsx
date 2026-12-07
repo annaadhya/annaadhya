@@ -249,7 +249,11 @@ export function docVariantsToRows(doc: ProductWithVariants): VariantRow[] {
     grams: String(v.grams),
     price: paiseToRupeeInput(v.pricePaise),
     mrp: v.mrpPaise !== undefined ? paiseToRupeeInput(v.mrpPaise) : "",
-    status: v.status,
+    // The console exposes exactly two pack states: Published and Unpublished (draft).
+    // Legacy "archived" packs (product-level Archive inheritance, leftover sweep)
+    // surface as Unpublished — truthful (they are not live) and recoverable, instead
+    // of an invisible state no control could ever change (2026-12-07 shop-page trap).
+    status: v.status === "published" ? "published" : "draft",
     stockOnHand: String(v.stockOnHand),
     lowStockThreshold: String(v.lowStockThreshold),
   }));
