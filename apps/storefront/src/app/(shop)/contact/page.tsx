@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 const FALLBACK_SETTINGS: PublicStoreSettings = {
   store: {
     name: "Annaadhya",
-    supportEmail: "support@annaadhya.example",
+    supportEmail: "gouravji059@gmail.com",
     supportPhone: "",
     addressLines: [],
     socialLinks: {},
@@ -368,6 +368,21 @@ export default async function ContactPage() {
                   <div>
                     <p className="text-label-md font-semibold text-on-surface">Reply time</p>
                     <p className="text-body-sm text-on-surface-variant">We reply within one working day, Monday to Saturday.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <IconBadgeCheck size={20} className="mt-0.5 shrink-0 text-on-tertiary-container" aria-hidden />
+                  <div>
+                    <p className="text-label-md font-semibold text-on-surface">Business owner</p>
+                    <p className="text-body-sm text-on-surface-variant">
+                      Gourav Singhal — legal contact:{" "}
+                      <a
+                        href="mailto:gouravji059@gmail.com"
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        gouravji059@gmail.com
+                      </a>
+                    </p>
                   </div>
                 </div>
                 {realEmail ? (

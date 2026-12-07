@@ -103,7 +103,7 @@ export type PolicyDoc = {
 };
 
 /** Date the business last reviewed and published these policies. */
-const REVIEWED = "2026-11-30";
+const REVIEWED = "2026-12-07";
 
 export const POLICIES: Record<string, PolicyDoc> = {
   shipping: {
@@ -648,6 +648,10 @@ export const POLICIES: Record<string, PolicyDoc> = {
             type: "p",
             text: "We handle personal data under the principles of India's **Digital Personal Data Protection Act, 2023**: collected for a clear purpose, used only for that purpose, kept secure, and deleted when it is no longer needed.",
           },
+          {
+            type: "p",
+            text: "The Annaadhya Products website is **owned and operated by Gourav Singhal** (business owner, Meerut, Uttar Pradesh, India), who is responsible for the personal data collected through it. Business, billing and privacy correspondence reaches the owner directly at **gouravji059@gmail.com**.",
+          },
         ],
       },
       {
@@ -919,7 +923,7 @@ export const POLICIES: Record<string, PolicyDoc> = {
         blocks: [
           {
             type: "p",
-            text: "Use the message form on our contact page for any privacy request — every enquiry is recorded and reviewed. Our current support address is published on the contact page.",
+            text: "Use the message form on our contact page for any privacy request — every enquiry is recorded and reviewed. Written requests can also be emailed to the business owner, **Gourav Singhal**, at **gouravji059@gmail.com**.",
           },
           {
             type: "contactPanel",
@@ -968,10 +972,30 @@ export const POLICIES: Record<string, PolicyDoc> = {
         ],
       },
       {
+        id: "business-entity",
+        eyebrow: "02 • The Business",
+        title: "Business Identity & Ownership",
+        toc: "2. Business Identity & Ownership",
+        blocks: [
+          {
+            type: "p",
+            text: "Annaadhya Products (\"Annaadhya\", \"we\", \"us\" or \"our\") is the brand under which this website trades. The business is **owned and operated by Gourav Singhal**, an individual proprietor based in **Meerut, Uttar Pradesh, India**.",
+          },
+          {
+            type: "p",
+            text: "The legal name of the business owner is **Gourav Singhal**. Payments for orders placed on this website are collected into the business owner's bank account, and every order, invoice and payment record is maintained under the same ownership.",
+          },
+          {
+            type: "p",
+            text: "The legal contact address on record for business, billing, payment and payment-gateway correspondence is **gouravji059@gmail.com**.",
+          },
+        ],
+      },
+      {
         id: "website-use",
-        eyebrow: "02 • Conduct",
+        eyebrow: "03 • Conduct",
         title: "Website Use & Account Responsibility",
-        toc: "2. Website Use & Accounts",
+        toc: "3. Website Use & Accounts",
         blocks: [
           {
             type: "list",
@@ -995,9 +1019,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "artisanal-nature",
-        eyebrow: "03 • Product Truth",
+        eyebrow: "04 • Product Truth",
         title: "Artisanal Nature & Natural Variations",
-        toc: "3. Natural Variations",
+        toc: "4. Natural Variations",
         blocks: [
           {
             type: "p",
@@ -1035,9 +1059,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "stock-availability",
-        eyebrow: "04 • Inventory",
+        eyebrow: "05 • Inventory",
         title: "Product Information & Stock Availability",
-        toc: "4. Product Information & Stock",
+        toc: "5. Product Information & Stock",
         blocks: [
           {
             type: "p",
@@ -1047,9 +1071,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "orders",
-        eyebrow: "05 • Formation",
+        eyebrow: "06 • Formation",
         title: "Orders & Acceptance",
-        toc: "5. Orders & Acceptance",
+        toc: "6. Orders & Acceptance",
         blocks: [
           {
             type: "p",
@@ -1063,9 +1087,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "pricing-payment",
-        eyebrow: "06 • Money",
+        eyebrow: "07 • Money",
         title: "Pricing & Payment",
-        toc: "6. Pricing & Payment",
+        toc: "7. Pricing & Payment",
         blocks: [
           {
             type: "p",
@@ -1089,9 +1113,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "shipping-dispatch",
-        eyebrow: "07 • Logistics",
+        eyebrow: "08 • Logistics",
         title: "Shipping, Packaging & Dispatch",
-        toc: "7. Shipping & Dispatch",
+        toc: "8. Shipping & Dispatch",
         blocks: [
           {
             type: "p",
@@ -1106,9 +1130,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "cancellations-returns",
-        eyebrow: "08 • Remedies",
+        eyebrow: "09 • Remedies",
         title: "Cancellations, Returns & Refunds",
-        toc: "8. Cancellations & Returns",
+        toc: "9. Cancellations & Returns",
         blocks: [
           {
             type: "p",
@@ -1122,9 +1146,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "intellectual-property",
-        eyebrow: "09 • Ownership",
+        eyebrow: "10 • Ownership",
         title: "Intellectual Property & Trademarks",
-        toc: "9. Intellectual Property",
+        toc: "10. Intellectual Property",
         blocks: [
           {
             type: "p",
@@ -1134,9 +1158,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "non-medical",
-        eyebrow: "10 • Boundaries",
+        eyebrow: "11 • Boundaries",
         title: "Website Content & Non-Medical Disclaimer",
-        toc: "10. Non-Medical Disclaimer",
+        toc: "11. Non-Medical Disclaimer",
         blocks: [
           {
             type: "banner",
@@ -1148,9 +1172,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "third-party-links",
-        eyebrow: "11 • Elsewhere",
+        eyebrow: "12 • Elsewhere",
         title: "Third-Party Services & Links",
-        toc: "11. Third-Party Services & Links",
+        toc: "12. Third-Party Services & Links",
         blocks: [
           {
             type: "p",
@@ -1160,9 +1184,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "liability",
-        eyebrow: "12 • Boundaries of Duty",
+        eyebrow: "13 • Boundaries of Duty",
         title: "Limitation of Liability",
-        toc: "12. Limitation of Liability",
+        toc: "13. Limitation of Liability",
         blocks: [
           {
             type: "p",
@@ -1176,9 +1200,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "changes",
-        eyebrow: "13 • Change Control",
+        eyebrow: "14 • Change Control",
         title: "Changes to These Terms",
-        toc: "13. Changes to These Terms",
+        toc: "14. Changes to These Terms",
         blocks: [
           {
             type: "p",
@@ -1188,9 +1212,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "governing-law",
-        eyebrow: "14 • Legal Frame",
+        eyebrow: "15 • Legal Frame",
         title: "Governing Law & Jurisdiction",
-        toc: "14. Governing Law",
+        toc: "15. Governing Law",
         blocks: [
           {
             type: "p",
@@ -1205,9 +1229,9 @@ export const POLICIES: Record<string, PolicyDoc> = {
       },
       {
         id: "contact-terms",
-        eyebrow: "15 • Direct Touchpoint",
+        eyebrow: "16 • Direct Touchpoint",
         title: "Contact & Support",
-        toc: "15. Contact & Support",
+        toc: "16. Contact & Support",
         blocks: [
           {
             type: "p",

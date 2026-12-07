@@ -358,8 +358,8 @@ export function defaultSettings(): SettingsDoc {
     updatedAt: Date.now(),
     store: {
       name: "Annaadhya Products",
-      legalName: "Annaadhya Products", // TODO(owner): confirm registered legal name
-      supportEmail: "support@annaadhya.example", // TODO(owner): replace before launch
+      legalName: "Gourav Singhal", // business owner of Annaadhya Products — confirmed 2026-12-07
+      supportEmail: "gouravji059@gmail.com", // legal owner email — confirmed 2026-12-07
       supportPhone: "", // TODO(owner): add before launch
       addressLines: [],
       socialLinks: {},
