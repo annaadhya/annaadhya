@@ -94,6 +94,9 @@ export const productUpsertSchema = z.object({
     .object({
       title: z.string().trim().max(180).optional(),
       description: z.string().trim().max(320).optional(),
+      // Comma-separated meta keywords (product-level, merged with the site-wide
+      // list on the storefront). Plain string — the storefront splits/trims.
+      keywords: z.string().trim().max(500).optional(),
     })
     .default({}),
   variants: z.array(variantUpsertSchema).max(20).default([]),
@@ -592,6 +595,15 @@ export const settingsUpdateSchema = z.object({
       heroCtaLabel: z.string().trim().max(40).optional(),
       newsletterEnabled: z.boolean().optional(),
       giftCollectionEnabled: z.boolean().optional(),
+    })
+    .optional(),
+  // Site-wide SEO (the dedicated /seo console). Blank strings are valid — the
+  // storefront falls back to its approved defaults when a field is empty.
+  seo: z
+    .object({
+      metaTitle: z.string().trim().max(180).optional(),
+      metaDescription: z.string().trim().max(320).optional(),
+      keywords: z.string().trim().max(2000).optional(),
     })
     .optional(),
 });

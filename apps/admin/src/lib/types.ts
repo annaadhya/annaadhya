@@ -163,7 +163,7 @@ export interface ProductDoc extends BaseDoc {
   searchVisible?: boolean; // false = hidden from storefront search results
   trackInventory?: boolean; // false = sold without stock limits
   backorderPolicy?: "deny" | "allow" | "notify";
-  seo: { title?: string; description?: string };
+  seo: { title?: string; description?: string; keywords?: string };
 }
 
 export interface ProductVariantDoc extends BaseDoc {
@@ -788,6 +788,13 @@ export interface SettingsDoc {
     newsletterEnabled: boolean;
     giftCollectionEnabled: boolean;
   };
+  /** Site-wide SEO defaults (mirrors SettingsDoc from contracts). Blank
+   *  strings = the storefront renders its approved defaults. */
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string;
+  };
 }
 
 /* -------------------------------- dashboard -------------------------------- */
@@ -892,7 +899,7 @@ export interface ProductUpsertPayload {
   searchVisible?: boolean;
   trackInventory?: boolean;
   backorderPolicy?: "deny" | "allow" | "notify";
-  seo: { title?: string; description?: string };
+  seo: { title?: string; description?: string; keywords?: string };
   variants: VariantUpsertPayload[];
 }
 

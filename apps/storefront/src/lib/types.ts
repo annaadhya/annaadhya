@@ -56,7 +56,7 @@ export interface ProductDoc {
   searchVisible?: boolean; // false = hidden from storefront search results
   trackInventory?: boolean; // false = sold without stock limits
   backorderPolicy?: "deny" | "allow" | "notify"; // behaviour when tracked stock runs out
-  seo?: { title?: string; description?: string };
+  seo?: { title?: string; description?: string; keywords?: string };
 }
 
 export type ProductWithVariantsShape = ProductDoc & { variants: ProductVariant[] };
@@ -156,6 +156,14 @@ export interface PublicStoreSettings {
     heroImage?: string;
     heroCtaHref: string;
     heroCtaLabel?: string;
+  };
+  /** Site-wide SEO defaults — public by nature (they render into <head>).
+   *  Blank strings mean "use the approved storefront defaults" (mirrors
+   *  PublicStoreSettings from contracts). */
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string;
   };
   shipping: {
     mode: "flat_rate" | "free_shipping" | "disabled";

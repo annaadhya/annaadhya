@@ -161,6 +161,7 @@ export interface ProductFormState {
   backorderPolicy: "deny" | "allow" | "notify";
   seoTitle: string;
   seoDescription: string;
+  seoKeywords: string;
 }
 
 export function emptyProductForm(): ProductFormState {
@@ -191,6 +192,7 @@ export function emptyProductForm(): ProductFormState {
     backorderPolicy: "deny",
     seoTitle: "",
     seoDescription: "",
+    seoKeywords: "",
   };
 }
 
@@ -222,6 +224,7 @@ export function productDocToForm(doc: ProductWithVariants): ProductFormState {
     backorderPolicy: doc.backorderPolicy ?? "deny",
     seoTitle: doc.seo?.title ?? "",
     seoDescription: doc.seo?.description ?? "",
+    seoKeywords: doc.seo?.keywords ?? "",
   };
 }
 
@@ -303,7 +306,7 @@ export function productDocToPayload(doc: ProductWithVariants, statusOverride?: P
     searchVisible: doc.searchVisible !== false,
     trackInventory: doc.trackInventory !== false,
     backorderPolicy: doc.backorderPolicy ?? "deny",
-    seo: { title: doc.seo?.title, description: doc.seo?.description },
+    seo: { title: doc.seo?.title, description: doc.seo?.description, keywords: doc.seo?.keywords },
     variants: doc.variants.map((v, idx) => ({
       id: v.id,
       sku: v.sku,
@@ -519,6 +522,7 @@ export function useProductSubmit() {
       seo: {
         title: form.seoTitle.trim() || undefined,
         description: form.seoDescription.trim() || undefined,
+        keywords: form.seoKeywords.trim() || undefined,
       },
       variants,
     };
@@ -971,6 +975,28 @@ export function ProductForm({
                 maxLength={320}
                 onChange={(e) => update("seoDescription", e.target.value)}
               />
+            </div>
+            <div>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label htmlFor="seo-keywords-input" className="text-label-md font-semibold text-on-surface">
+                  SEO Meta Keywords
+                </label>
+                <span className={`text-label-sm font-semibold ${form.seoKeywords.length > 500 ? "text-tertiary" : "text-secondary"}`}>
+                  {form.seoKeywords.length} / 500 chars
+                </span>
+              </div>
+              <HeritageTextarea
+                id="seo-keywords-input"
+                value={form.seoKeywords}
+                disabled={!canWrite}
+                rows={2}
+                maxLength={500}
+                placeholder="raw honey, wild forest honey, natural sweetener, gift jars"
+                onChange={(e) => update("seoKeywords", e.target.value)}
+              />
+              <p className="mt-1 text-xs text-outline">
+                Comma-separated. Merged with the site-wide keywords from the SEO console on the product page — duplicates are removed automatically.
+              </p>
             </div>
           </div>
         </SectionCard>

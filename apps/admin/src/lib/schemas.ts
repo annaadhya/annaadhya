@@ -93,6 +93,7 @@ export const productUpsertSchema = z.object({
   seo: z.object({
     title: z.string().trim().max(180).optional(),
     description: z.string().trim().max(320).optional(),
+    keywords: z.string().trim().max(500).optional(),
   }),
   variants: z.array(variantUpsertSchema).max(20),
 });

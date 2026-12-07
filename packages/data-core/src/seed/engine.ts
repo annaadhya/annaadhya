@@ -399,6 +399,13 @@ export function defaultSettings(): SettingsDoc {
       newsletterEnabled: true, // explicit footer signup + admin export = the compliant workflow
       giftCollectionEnabled: false, // flip when gift boxes launch
     },
+    // Site-wide SEO — blank = the storefront renders its approved defaults.
+    // The owner fills these in Admin → SEO (2026-12-07).
+    seo: {
+      metaTitle: "",
+      metaDescription: "",
+      keywords: "",
+    },
   } satisfies SettingsDoc;
 }
 

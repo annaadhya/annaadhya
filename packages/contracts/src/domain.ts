@@ -75,7 +75,7 @@ export interface ProductDoc extends BaseDoc {
   searchVisible?: boolean; // false = excluded from storefront search results (still reachable via category/direct link). Default true.
   trackInventory?: boolean; // false = sell without stock limits — no availability checks, reservations or decrements. Default true.
   backorderPolicy?: BackorderPolicy; // behaviour when tracked stock runs out. Default "deny".
-  seo: { title?: string; description?: string };
+  seo: { title?: string; description?: string; keywords?: string };
 }
 
 /** Undefined-safe normalisers — all consumers must agree on defaults through these. */
@@ -114,7 +114,7 @@ export interface ProductUpsertPayload {
   bestsellerRank?: number;
   featuredRank?: number;
   giftItem: boolean;
-  seo: { title?: string; description?: string };
+  seo: { title?: string; description?: string; keywords?: string };
   variants: VariantUpsertPayload[];
 }
 
@@ -906,6 +906,16 @@ export interface SettingsDoc {
     newsletterEnabled: boolean; // only when a compliant workflow exists
     giftCollectionEnabled: boolean;
   };
+  /** Site-wide SEO defaults (the admin "SEO" console, 2026-12-07). Blank
+   *  strings mean "use the approved storefront defaults" — the root layout
+   *  falls back to its curated title/description when blank. `keywords` is
+   *  one comma-separated string; the storefront splits, trims, de-dupes and
+   *  caps the list before rendering <meta name="keywords">. */
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string;
+  };
 }
 
 export interface AppSettings {
@@ -939,6 +949,13 @@ export interface PublicStoreSettings {
     heroImage?: string;
     heroCtaHref: string;
     heroCtaLabel?: string;
+  };
+  /** Site-wide SEO defaults — public by nature (they render into <head>).
+   *  Blank strings mean "use the approved storefront defaults". */
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string;
   };
   /** Public shipping policy — powers honest cart-page shipping messaging.
    *  Delivery estimates stay private until confirmed (see SettingsDoc). */

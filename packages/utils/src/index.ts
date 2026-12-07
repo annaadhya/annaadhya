@@ -14,6 +14,7 @@ import { nowMillis, toIso, istDateKey, startOfIstDay, addDays, addMinutes, forma
 import { loadDotEnvIfPresent } from "./env-file";
 import { sanitizeRichText, stripHtml, looksLikeHtml } from "./rich-text";
 import { shiprocketTrackingUrl } from "./tracking";
+import { splitKeywords } from "./seo";
 
 export {
   slugify,
@@ -42,4 +43,5 @@ export {
   stripHtml,
   looksLikeHtml,
   shiprocketTrackingUrl,
+  splitKeywords,
 };

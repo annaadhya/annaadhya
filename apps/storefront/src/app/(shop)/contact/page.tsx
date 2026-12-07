@@ -62,6 +62,8 @@ const FALLBACK_SETTINGS: PublicStoreSettings = {
     heroSubcopy: "",
     heroCtaHref: "",
   },
+  // Site-wide SEO defaults — blank = the root layout's approved defaults.
+  seo: { metaTitle: "", metaDescription: "", keywords: "" },
   shipping: { mode: "disabled", flatRatePaise: 0, freeAbovePaise: null },
 };
 

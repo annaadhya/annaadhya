@@ -79,6 +79,13 @@ export class SettingsService {
         heroCtaHref: s.storefront.heroCtaHref ?? "",
         heroCtaLabel: s.storefront.heroCtaLabel ?? undefined,
       },
+      // Site-wide SEO defaults — public by nature (they render into <head>).
+      // Blank strings mean "use the approved storefront defaults".
+      seo: {
+        metaTitle: s.seo?.metaTitle ?? "",
+        metaDescription: s.seo?.metaDescription ?? "",
+        keywords: s.seo?.keywords ?? "",
+      },
       shipping: {
         mode: s.shipping.mode,
         flatRatePaise: s.shipping.flatRatePaise,

@@ -165,6 +165,15 @@ export const IconCategories = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
+/** SEO — magnifier over a keyword pulse (site-wide search console). */
+export const IconSeo = ({ className = "" }: { className?: string }) => (
+  <svg className={className} {...svgProps} aria-hidden>
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="m15.3 15.3 4.7 4.7" />
+    <path d="M7.5 11.5h1.6l1-2.2 1.4 3.4.8-1.2h1.7" />
+  </svg>
+);
+
 /**
  * Sidebar sections in the approved design order: OVERVIEW → STOREFRONT →
  * COMMERCE → OPERATIONS → INSIGHTS → ADMINISTRATION. Items link to the routes
@@ -220,6 +229,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/team", label: "Team", permission: "team:read", icon: IconTeam },
       { href: "/settings", label: "Settings", permission: "settings:read", icon: IconSettings },
+      { href: "/seo", label: "SEO", permission: "settings:read", icon: IconSeo },
       { href: "/audit", label: "Audit Log", permission: "audit:read", icon: IconAudit },
     ],
   },

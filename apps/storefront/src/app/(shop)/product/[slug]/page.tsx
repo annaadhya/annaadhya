@@ -7,6 +7,7 @@ import { productEditorialFor } from "@/lib/product-editorial";
 import { editorialFor } from "@/lib/category-editorial";
 import { availableQty, formatINR } from "@/lib/format";
 import { looksLikeHtml, sanitizeRichText, stripHtml } from "@annaadhya/utils/rich-text";
+import { splitKeywords } from "@annaadhya/utils/seo";
 import { ProductGrid } from "@/components/product-card";
 import { BuyPanel } from "@/components/buy-panel";
 import { ProductGallery } from "@/components/product-gallery";
@@ -26,11 +27,20 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProduct(slug);
+  // One parallel fan-out: the product plus the public settings (site-wide SEO
+  // defaults — the keywords merge below needs the master list).
+  const [product, settings] = await Promise.all([getProduct(slug), getPublicSettings()]);
   if (!product) return { title: "Product not found" };
+  // Product keywords first (more specific), then the site-wide list from the
+  // SEO console — splitKeywords trims, de-duplicates (first spelling wins)
+  // and caps the combined list before it renders as <meta name="keywords">.
+  const keywords = splitKeywords(
+    [product.seo?.keywords, settings?.seo?.keywords].filter(Boolean).join(","),
+  );
   return {
     title: product.seo?.title ?? `${product.name} — ${product.subtitle}`,
     description: product.seo?.description ?? stripHtml(product.description).slice(0, 160),
+    keywords: keywords.length > 0 ? keywords : undefined,
     openGraph: {
       title: product.name,
       description: product.subtitle,

@@ -16,6 +16,10 @@
     "./tracking": {
       "types": "./src/tracking.ts",
       "default": "./dist/tracking.js"
+    },
+    "./seo": {
+      "types": "./src/seo.ts",
+      "default": "./dist/seo.js"
     }
   },
   "scripts": {
