@@ -3,17 +3,20 @@
  * Add / Edit navigation link dialog — one form for both modes.
  *
  * - Destination kinds mirror the API's navigationItemUpsertSchema: home, shop,
- *   category (validated against the live catalogue), page (published CMS pages)
- *   and href (site path or absolute http(s) URL). Only the destination key that
- *   matches the selected kind is sent — the server rejects unknown combos.
- * - Category picker requires categories:read; without it the slug is a plain
- *   text input (the server still validates existence and surfaces 422s).
+ *   category (validated against the live catalogue), page (published CMS pages),
+ *   blog (the Journal homepage), blogCategory (validated against the live blog
+ *   categories) and href (site path or absolute http(s) URL). Only the
+ *   destination key that matches the selected kind is sent — the server rejects
+ *   unknown combos.
+ * - Category pickers degrade to a plain slug input when the list can't be read
+ *   (missing categories:read / blog:read or an empty catalogue); the server
+ *   still validates existence and surfaces 422s.
  * - sortOrder defaults to max+1 within the chosen location so new links append
  *   instead of fighting for position.
  */
 import { useEffect, useMemo, useState } from "react";
 import { ApiError, apiPost } from "@/lib/api";
-import type { CategoryDoc, NavLocation, NavigationItemDoc, PageDoc } from "@/lib/types";
+import type { BlogCategoryDoc, CategoryDoc, NavLocation, NavigationItemDoc, PageDoc } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { Dialog } from "@/components/ui/dialog";
@@ -30,6 +33,8 @@ const KIND_OPTIONS: { value: NavigationItemDoc["kind"]; label: string }[] = [
   { value: "shop", label: "Shop All" },
   { value: "category", label: "Category page" },
   { value: "page", label: "CMS page" },
+  { value: "blog", label: "Blog (Journal)" },
+  { value: "blogCategory", label: "Blog category" },
   { value: "href", label: "Custom URL" },
 ];
 
@@ -50,6 +55,10 @@ export interface NavLinkFormDialogProps {
   canReadCategories: boolean;
   /** PUBLISHED pages only (the public navigation drops anything else). */
   pages: PageDoc[];
+  /** Blog categories for the Blog category picker (empty when blog:read is missing). */
+  blogCategories: BlogCategoryDoc[];
+  /** False → the blog category picker degrades to a plain slug input. */
+  canReadBlogCategories: boolean;
   /** Section preselected when creating (per-card "Add link" buttons). */
   initialLocation?: NavLocation;
   onSaved: () => void;
@@ -67,6 +76,8 @@ export function NavLinkFormDialog({
   categories,
   canReadCategories,
   pages,
+  blogCategories,
+  canReadBlogCategories,
   initialLocation = "header",
   onSaved,
 }: NavLinkFormDialogProps) {
@@ -75,6 +86,7 @@ export function NavLinkFormDialog({
   const [kind, setKind] = useState<NavigationItemDoc["kind"]>("home");
   const [categorySlug, setCategorySlug] = useState("");
   const [pageSlug, setPageSlug] = useState("");
+  const [blogCategorySlug, setBlogCategorySlug] = useState("");
   const [href, setHref] = useState("");
   const [sortOrder, setSortOrder] = useState("0");
   const [enabled, setEnabled] = useState(true);
@@ -92,6 +104,7 @@ export function NavLinkFormDialog({
       setKind(editing.kind);
       setCategorySlug(editing.categorySlug ?? "");
       setPageSlug(editing.pageSlug ?? "");
+      setBlogCategorySlug(editing.blogCategorySlug ?? "");
       setHref(editing.href ?? "");
       setSortOrder(String(editing.sortOrder));
       setEnabled(editing.enabled);
@@ -101,6 +114,7 @@ export function NavLinkFormDialog({
       setKind("home");
       setCategorySlug("");
       setPageSlug("");
+      setBlogCategorySlug("");
       setHref("");
       setSortOrder(String(maxSortOrderIn(items, initialLocation) + 1));
       setEnabled(true);
@@ -116,6 +130,10 @@ export function NavLinkFormDialog({
 
   const selectedCategory = useMemo(() => categories.find((c) => c.slug === categorySlug) ?? null, [categories, categorySlug]);
   const selectedPage = useMemo(() => pages.find((p) => p.slug === pageSlug) ?? null, [pages, pageSlug]);
+  const selectedBlogCategory = useMemo(
+    () => blogCategories.find((c) => c.slug === blogCategorySlug) ?? null,
+    [blogCategories, blogCategorySlug],
+  );
 
   /** Page slug saved on this item but no longer published — keep it selectable so edits never silently rewrite it. */
   const unpublishedPageSlug =
@@ -125,6 +143,14 @@ export function NavLinkFormDialog({
   const missingCategorySlug =
     editing?.kind === "category" && editing.categorySlug && !categories.some((c) => c.slug === editing.categorySlug)
       ? editing.categorySlug
+      : null;
+
+  /** Blog category slug saved on this item but missing from the loaded list (renamed or deleted since). */
+  const missingBlogCategorySlug =
+    editing?.kind === "blogCategory" &&
+    editing.blogCategorySlug &&
+    !blogCategories.some((c) => c.slug === editing.blogCategorySlug)
+      ? editing.blogCategorySlug
       : null;
 
   async function submit(e: React.FormEvent) {
@@ -157,6 +183,11 @@ export function NavLinkFormDialog({
       if (!slug) return void setError("Choose a CMS page for this link.");
       if (!SLUG_RE.test(slug)) return void setError("Page slug must be lowercase letters, numbers and dashes.");
       payload.pageSlug = slug;
+    } else if (kind === "blogCategory") {
+      const slug = blogCategorySlug.trim();
+      if (!slug) return void setError("Choose a blog category for this link.");
+      if (!SLUG_RE.test(slug)) return void setError("Blog category slug must be lowercase letters, numbers and dashes.");
+      payload.blogCategorySlug = slug;
     } else if (kind === "href") {
       const url = href.trim();
       if (!url) return void setError("Enter a destination path or URL.");
@@ -303,6 +334,56 @@ export function NavLinkFormDialog({
               ))}
             </Select>
           </Field>
+        ) : null}
+
+        {kind === "blogCategory" ? (
+          canReadBlogCategories && blogCategories.length > 0 ? (
+            <Field
+              label="Blog category"
+              required
+              hint={
+                selectedBlogCategory
+                  ? `Renders at /blog/category/${selectedBlogCategory.slug}`
+                  : "The server verifies the blog category exists — invalid slugs are rejected"
+              }
+            >
+              <Select
+                value={blogCategorySlug}
+                onChange={(e) => setBlogCategorySlug(e.target.value)}
+                disabled={saving}
+                aria-label="Blog category"
+              >
+                <option value="">Choose a blog category…</option>
+                {missingBlogCategorySlug ? (
+                  <option value={missingBlogCategorySlug}>{missingBlogCategorySlug} (deleted or renamed)</option>
+                ) : null}
+                {blogCategories.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name} ({c.slug})
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          ) : (
+            <Field
+              label="Blog category slug"
+              required
+              hint={
+                canReadBlogCategories
+                  ? "No blog categories loaded — type the exact journal slug (e.g. honey-and-its-benefits)"
+                  : "Type the exact journal slug (the list needs blog:read)"
+              }
+            >
+              <Input
+                value={blogCategorySlug}
+                onChange={(e) => setBlogCategorySlug(e.target.value.toLowerCase())}
+                maxLength={96}
+                placeholder="honey-and-its-benefits"
+                className="font-mono"
+                disabled={saving}
+              />
+            </Field>
+          )
         ) : null}
 
         {kind === "href" ? (

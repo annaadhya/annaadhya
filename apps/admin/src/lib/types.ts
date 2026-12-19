@@ -1083,9 +1083,10 @@ export interface MediaItemDoc extends BaseDoc {
 export interface NavigationItemDoc extends BaseDoc {
   location: NavLocation;
   label: string;
-  kind: "home" | "shop" | "category" | "page" | "href";
+  kind: "home" | "shop" | "category" | "page" | "href" | "blog" | "blogCategory";
   categorySlug?: string;
   pageSlug?: string;
+  blogCategorySlug?: string;
   href?: string;
   sortOrder: number;
   enabled: boolean;

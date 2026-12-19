@@ -822,7 +822,7 @@ export const navigationItemUpsertSchema = z
   .object({
     location: z.enum(["header", "footer-care", "footer-legal"]),
     label: z.string().trim().min(1).max(60),
-    kind: z.enum(["home", "shop", "category", "page", "href"]),
+    kind: z.enum(["home", "shop", "category", "page", "href", "blog", "blogCategory"]),
     categorySlug: z
       .string()
       .trim()
@@ -830,6 +830,12 @@ export const navigationItemUpsertSchema = z
       .max(96)
       .optional(),
     pageSlug: z
+      .string()
+      .trim()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must be lowercase-with-dashes")
+      .max(96)
+      .optional(),
+    blogCategorySlug: z
       .string()
       .trim()
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must be lowercase-with-dashes")
@@ -845,6 +851,9 @@ export const navigationItemUpsertSchema = z
     }
     if (v.kind === "page" && !v.pageSlug) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["pageSlug"], message: "Choose a page" });
+    }
+    if (v.kind === "blogCategory" && !v.blogCategorySlug) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["blogCategorySlug"], message: "Choose a blog category" });
     }
     if (v.kind === "href" && !v.href) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["href"], message: "Enter a destination path or URL" });

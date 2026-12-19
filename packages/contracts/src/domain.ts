@@ -1188,9 +1188,11 @@ export interface NavigationItemDoc extends BaseDoc {
   location: NavLocation;
   label: string;
   /** Destination kind — resolved server-side into a validated href. */
-  kind: "home" | "shop" | "category" | "page" | "href";
+  kind: "home" | "shop" | "category" | "page" | "href" | "blog" | "blogCategory";
   categorySlug?: string; // when kind=category
   pageSlug?: string; // when kind=page
+  /** When kind=blogCategory — the blog category's public slug (/blog/category/{slug}). */
+  blogCategorySlug?: string;
   /** When kind=href — a site-rooted path (/…) or an absolute http(s) URL. */
   href?: string;
   sortOrder: number;

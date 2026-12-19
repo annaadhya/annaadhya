@@ -7,6 +7,8 @@
  *  - GET    /admin/catalogue/categories        → CategoryDoc[] (needs categories:read; picker degrades
  *                                                 to a slug input without it)
  *  - GET    /admin/content/pages               → PageDoc[] (only PUBLISHED pages feed the picker)
+ *  - GET    /admin/blog/categories             → BlogCategoryDoc[] (needs blog:read; picker degrades
+ *                                                 to a slug input without it)
  *  - POST   /admin/content/navigation          → create (content:write, audited server-side)
  *  - POST   /admin/content/navigation/:id      → update (also used for reorder/enable — full body)
  *  - DELETE /admin/content/navigation/:id      → remove (confirm dialog first)
@@ -25,7 +27,7 @@ import { ApiError, apiDelete, apiGet, apiPost, can } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useApiQuery, usePageTitle } from "@/lib/hooks";
 import { useToast } from "@/lib/toast";
-import type { CategoryDoc, NavLocation, NavigationItemDoc, PageDoc } from "@/lib/types";
+import type { BlogCategoryDoc, CategoryDoc, NavLocation, NavigationItemDoc, PageDoc } from "@/lib/types";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -54,6 +56,7 @@ function upsertBody(item: NavigationItemDoc, overrides: Partial<NavigationItemUp
     kind: item.kind,
     ...(item.categorySlug ? { categorySlug: item.categorySlug } : {}),
     ...(item.pageSlug ? { pageSlug: item.pageSlug } : {}),
+    ...(item.blogCategorySlug ? { blogCategorySlug: item.blogCategorySlug } : {}),
     ...(item.href ? { href: item.href } : {}),
     sortOrder: item.sortOrder,
     enabled: item.enabled,
@@ -66,6 +69,8 @@ const KIND_LABEL: Record<NavigationItemDoc["kind"], string> = {
   shop: "Shop all",
   category: "Category",
   page: "CMS page",
+  blog: "Blog",
+  blogCategory: "Blog category",
   href: "URL",
 };
 
@@ -79,6 +84,10 @@ function destinationSummary(item: NavigationItemDoc): string {
       return `/category/${item.categorySlug ?? "?"}`;
     case "page":
       return storefrontUrlForPageSlug(item.pageSlug ?? "");
+    case "blog":
+      return "Journal /blog";
+    case "blogCategory":
+      return `/blog/category/${item.blogCategorySlug ?? "?"}`;
     case "href":
       return item.href ?? "";
   }
@@ -177,6 +186,7 @@ export default function NavigationPage() {
   const toast = useToast();
   const canWrite = can(principal, "content:write");
   const canReadCategories = can(principal, "categories:read");
+  const canReadBlogCategories = can(principal, "blog:read");
 
   /* ------------------------------- queries ------------------------------ */
   const { data, loading, error, reload } = useApiQuery<NavigationItemDoc[]>(() =>
@@ -187,6 +197,10 @@ export default function NavigationPage() {
     [canReadCategories],
   );
   const { data: pages } = useApiQuery<PageDoc[]>(() => apiGet<PageDoc[]>("/admin/content/pages"));
+  const { data: blogCategories } = useApiQuery<BlogCategoryDoc[]>(
+    () => (canReadBlogCategories ? apiGet<BlogCategoryDoc[]>("/admin/blog/categories") : Promise.resolve([])),
+    [canReadBlogCategories],
+  );
 
   const items = useMemo(() => data ?? [], [data]);
   const publishedPages = useMemo(
@@ -503,6 +517,8 @@ export default function NavigationPage() {
         categories={categories ?? []}
         canReadCategories={canReadCategories}
         pages={publishedPages}
+        blogCategories={blogCategories ?? []}
+        canReadBlogCategories={canReadBlogCategories}
         initialLocation={formLocation}
         onSaved={handleSaved}
       />

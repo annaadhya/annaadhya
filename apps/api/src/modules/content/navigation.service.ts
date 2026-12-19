@@ -8,6 +8,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
   COLLECTIONS,
+  type BlogCategoryDoc,
   type CategoryDoc,
   type NavLocation,
   type NavigationItemDoc,
@@ -43,6 +44,7 @@ export class NavigationService {
       kind: dto.kind,
       categorySlug: dto.categorySlug,
       pageSlug: dto.pageSlug,
+      blogCategorySlug: dto.blogCategorySlug,
       href: dto.href,
       sortOrder: dto.sortOrder,
       enabled: dto.enabled,
@@ -65,6 +67,7 @@ export class NavigationService {
       kind: dto.kind,
       categorySlug: dto.categorySlug,
       pageSlug: dto.pageSlug,
+      blogCategorySlug: dto.blogCategorySlug,
       href: dto.href,
       sortOrder: dto.sortOrder,
       enabled: dto.enabled,
@@ -84,7 +87,7 @@ export class NavigationService {
 
   /** Public projection: enabled items only, resolved + validated hrefs. */
   async listPublic(): Promise<PublicNavigationItem[]> {
-    const [items, categories, pages] = await Promise.all([
+    const [items, categories, pages, blogCategories] = await Promise.all([
       this.list(),
       this.data.list<CategoryDoc>(COLLECTIONS.categories, {
         where: [{ field: "status", op: "==", value: "published" }],
@@ -92,15 +95,17 @@ export class NavigationService {
       this.data.list<PageDoc>(COLLECTIONS.pages, {
         where: [{ field: "status", op: "==", value: "published" }],
       }),
+      this.data.list<BlogCategoryDoc>(COLLECTIONS.blogCategories),
     ]);
 
     const categoryBySlug = new Map(categories.map((c) => [c.slug, c]));
     const pageBySlug = new Map(pages.map((p) => [p.slug, p]));
+    const blogCategoryBySlug = new Map(blogCategories.map((c) => [c.slug, c]));
     const out: PublicNavigationItem[] = [];
 
     for (const item of items) {
       if (!item.enabled) continue;
-      const href = this.resolveHref(item, categoryBySlug, pageBySlug);
+      const href = this.resolveHref(item, categoryBySlug, pageBySlug, blogCategoryBySlug);
       if (!href) continue; // dead destination — never rendered publicly
       out.push({ label: item.label, href, location: item.location, sortOrder: item.sortOrder });
     }
@@ -124,6 +129,7 @@ export class NavigationService {
     item: NavigationItemDoc,
     categoryBySlug: Map<string, CategoryDoc>,
     pageBySlug: Map<string, PageDoc>,
+    blogCategoryBySlug: Map<string, BlogCategoryDoc>,
   ): string | null {
     switch (item.kind) {
       case "home":
@@ -141,6 +147,16 @@ export class NavigationService {
         if (!page) return null;
         return storefrontUrlForPage(page);
       }
+      case "blog":
+        // The journal homepage is a frozen storefront route — always live.
+        return "/blog";
+      case "blogCategory": {
+        // Blog categories have no draft state — they exist or they don't, so the
+        // link drops as soon as the category is renamed or deleted.
+        const blogCat = item.blogCategorySlug ? blogCategoryBySlug.get(item.blogCategorySlug) : undefined;
+        if (!blogCat) return null;
+        return `/blog/category/${blogCat.slug}`;
+      }
       case "href": {
         const raw = item.href ?? null;
         if (!raw) return null;
@@ -150,6 +166,9 @@ export class NavigationService {
         // (Keep the URL rule in sync with apps/storefront navigation-guard.)
         const slug = /^\/category\/([^/?#]+?)\/?$/.exec(raw)?.[1];
         if (slug && !categoryBySlug.has(decodeURIComponent(slug))) return null;
+        // Same honesty rule for hand-typed journal category URLs.
+        const blogSlug = /^\/blog\/category\/([^/?#]+?)\/?$/.exec(raw)?.[1];
+        if (blogSlug && !blogCategoryBySlug.has(decodeURIComponent(blogSlug))) return null;
         return raw;
       }
       default:
@@ -172,6 +191,14 @@ export class NavigationService {
     if (dto.kind === "page" && dto.pageSlug) {
       const page = await this.data.get<PageDoc>(COLLECTIONS.pages, `page_${dto.pageSlug}`);
       if (!page) throw conflict(`Page "${dto.pageSlug}" does not exist — publish it in Pages first`);
+    }
+    if (dto.kind === "blogCategory" && dto.blogCategorySlug) {
+      // Blog category ids embed a random suffix, so existence is checked by slug
+      // over the (small) collection instead of a direct id get.
+      const rows = await this.data.list<BlogCategoryDoc>(COLLECTIONS.blogCategories);
+      if (!rows.some((c) => c.slug === dto.blogCategorySlug)) {
+        throw validationFailed(`Blog category "${dto.blogCategorySlug}" does not exist — create it in Blog → Manage categories first`);
+      }
     }
   }
 }
