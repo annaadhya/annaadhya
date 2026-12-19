@@ -29,6 +29,7 @@ import { paiseToRupeeInput, rupeesToPaise } from "@/lib/format";
 import { productUpsertSchema, zodErrorList } from "@/lib/schemas";
 import { useToast } from "@/lib/toast";
 import { stripHtml } from "@annaadhya/utils/rich-text";
+import { splitKeywords } from "@annaadhya/utils/seo";
 import type { CategoryDoc, ProductSpec, ProductStatus, ProductUpsertPayload, ProductWithVariants, VariantUpsertPayload } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { HeritageField, HeritageInput, HeritageSelect, HeritageTextarea, SectionCard, SlugField, SerpPreview } from "./form-fields";
@@ -694,6 +695,13 @@ export function ProductForm({
     (form.subtitle.trim() || form.description.trim()).slice(0, 160) ||
     "Certified organic heritage harvest from Annaadhya Products.";
   const serpUrl = `${host} › product › ${displaySlug || slugify(form.name) || "…"}`;
+  // SEO Meta Keywords live preview — the same numbered list as the SEO console.
+  // The PDP sends this product's keywords first (then the site-wide list from
+  // the SEO console), so numbering mirrors the order they are sent; the header
+  // shows entered-vs-rendered counts and warns when the list overflows the cap.
+  const productKeywords = splitKeywords(form.seoKeywords);
+  const productEnteredCount = splitKeywords(form.seoKeywords, Number.POSITIVE_INFINITY).length;
+  const productOverflowCount = productEnteredCount - productKeywords.length;
 
   const savedSections = useMemo(() => {
     if (!dirty || snapshotRef.current === "") return null;
@@ -995,8 +1003,45 @@ export function ProductForm({
                 onChange={(e) => update("seoKeywords", e.target.value)}
               />
               <p className="mt-1 text-xs text-outline">
-                Comma-separated. Merged with the site-wide keywords from the SEO console on the product page — duplicates are removed automatically.
+                Comma-separated, in order of importance. Duplicates are removed automatically; merged with the
+                site-wide keywords from the SEO console on the product page (your keywords come first) — the
+                numbered preview keeps count for you.
               </p>
+              {productKeywords.length > 0 ? (
+                <div className="mt-3">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/45">
+                    Live preview — {productEnteredCount} keyword{productEnteredCount === 1 ? "" : "s"} entered
+                    {productOverflowCount > 0 ? `, first ${productKeywords.length} rendered` : ""} — numbered in the order the
+                    storefront sends them
+                  </p>
+                  <ol className="grid gap-1.5 sm:grid-cols-2">
+                    {productKeywords.map((k, i) => (
+                      <li
+                        key={k.toLowerCase()}
+                        className="flex items-center gap-2 rounded-md bg-surface-soft px-2.5 py-1.5 ring-1 ring-ink/10"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/10 text-[10px] font-bold text-ink/60"
+                        >
+                          {i + 1}
+                        </span>
+                        <span className="min-w-0 truncate text-xs font-medium text-ink/80">{k}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  {productOverflowCount > 0 ? (
+                    <p className="mt-2 text-xs text-ink/45">
+                      The list is capped at 50 — the last {productOverflowCount} keyword{productOverflowCount === 1 ? " is" : "s are"}{" "}
+                      dropped when rendering. Keep the most important ones first.
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <p className="mt-3 text-xs text-ink/45">
+                  No product keywords yet — the product page still renders the site-wide keywords from the SEO console.
+                </p>
+              )}
             </div>
           </div>
         </SectionCard>
