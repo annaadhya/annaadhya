@@ -174,6 +174,25 @@ export const IconSeo = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
+/** Blog — an open journal/book (editorial articles). */
+export const IconBlog = ({ className = "" }: { className?: string }) => (
+  <svg className={className} {...svgProps} aria-hidden>
+    <path d="M12 6.5C10.6 5 8.6 4.5 5.8 4.5c-.7 0-1.3.6-1.3 1.3v11.4c0 .7.6 1.3 1.3 1.3 2.8 0 4.8.5 6.2 2 1.4-1.5 3.4-2 6.2-2 .7 0 1.3-.6 1.3-1.3V5.8c0-.7-.6-1.3-1.3-1.3-2.8 0-4.8.5-6.2 2Z" />
+    <path d="M12 6.5v14" />
+    <path d="M8 9.5h1.6M14.4 9.5H16M8 12.5h1.6M14.4 12.5H16" />
+  </svg>
+);
+
+/** Media library — a photo stack (browse/upload site imagery). */
+export const IconMedia = ({ className = "" }: { className?: string }) => (
+  <svg className={className} {...svgProps} aria-hidden>
+    <rect x="6" y="3.5" width="15" height="12" rx="1.8" />
+    <path d="M3 7.5v9.7A3.3 3.3 0 0 0 6.3 20.5h10.2" />
+    <circle cx="11" cy="8.5" r="1.6" />
+    <path d="m6.5 15.5 3.4-3.4 3 3 2.1-2.1 3.5 3.5" />
+  </svg>
+);
+
 /**
  * Sidebar sections in the approved design order: OVERVIEW → STOREFRONT →
  * COMMERCE → OPERATIONS → INSIGHTS → ADMINISTRATION. Items link to the routes
@@ -192,6 +211,7 @@ export const NAV_GROUPS: NavGroup[] = [
     iconClass: "text-primary",
     items: [
       { href: "/pages", label: "Pages", permission: "content:read", icon: IconPages },
+      { href: "/blog", label: "Blog", permission: "blog:read", icon: IconBlog },
       { href: "/categories", label: "Categories", permission: "categories:read", icon: IconCategories },
       { href: "/navigation", label: "Navigation", permission: "content:read", icon: IconNavigation },
       { href: "/homepage", label: "Homepage", permission: "content:read", icon: IconHomepage },
@@ -230,6 +250,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/team", label: "Team", permission: "team:read", icon: IconTeam },
       { href: "/settings", label: "Settings", permission: "settings:read", icon: IconSettings },
       { href: "/seo", label: "SEO", permission: "settings:read", icon: IconSeo },
+      { href: "/media", label: "Media", permission: "media:write", icon: IconMedia },
       { href: "/audit", label: "Audit Log", permission: "audit:read", icon: IconAudit },
     ],
   },

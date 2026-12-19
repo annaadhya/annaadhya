@@ -415,6 +415,30 @@ async function boot(): Promise<void> {
     }, 5 * 60 * 1000).unref?.();
   }
 
+  // Blog scheduled-publish sweeper — flips due scheduled articles into `published`
+  // (and nudges the storefront cache) every minute, with no admin logged in.
+  // Public reads already treat due-scheduled posts as live, so go-live is exact
+  // even between sweeps; this pass keeps admin dashboards and caches aligned.
+  void (async () => {
+    try {
+      const { BlogService } = await import("./modules/blog/blog.service");
+      const blog = app.get(BlogService);
+      const sweep = () =>
+        blog
+          .publishDueScheduled()
+          .then((flipped) => {
+            if (flipped > 0) console.info(`[blog] published ${flipped} scheduled article${flipped === 1 ? "" : "s"}`);
+          })
+          .catch((err: unknown) => {
+            console.warn("[blog] scheduled-publish sweep failed:", err instanceof Error ? err.message : err);
+          });
+      setTimeout(sweep, 3_000).unref?.();
+      setInterval(sweep, 60_000).unref?.();
+    } catch (err) {
+      console.warn("[blog] sweeper init failed:", err instanceof Error ? err.message : err);
+    }
+  })();
+
   console.info(`Annaadhya API serving on :${port} (prefix /api/v1, docs at /api/docs)`);
   console.info(
     `Mode: provider=${env.DATA_PROVIDER} auth=${env.firebaseConfigured ? "firebase" : "mock-dev-tokens"} payments=${env.razorpayConfigured ? "razorpay" : "mock"} media=${env.mediaConfigured ? "hostinger-local" : "unavailable"}${env.isProduction ? " PRODUCTION" : " (sandbox)"}`,

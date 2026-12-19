@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCategories, getProducts } from "@/lib/api";
+import { getBlogCategories, getBlogPosts, getCategories, getProducts } from "@/lib/api";
 import { getPublishedPages } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
@@ -7,13 +7,13 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const statics: MetadataRoute.Sitemap = [
-    "", "/shop", "/about", "/contact", "/faq",
+    "", "/shop", "/about", "/contact", "/faq", "/blog",
     "/policies/shipping", "/policies/returns", "/policies/privacy", "/policies/terms",
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.6,
+    priority: path === "" ? 1 : path === "/blog" ? 0.8 : 0.6,
   }));
 
   const categories = await getCategories();
@@ -46,5 +46,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }));
 
-  return [...statics, ...categoryUrls, ...productUrls, ...customPageUrls];
+  // Journal (Admin → Storefront → Blog) — published articles + category hubs.
+  // Drafts and future-scheduled posts never reach the public API, so they can
+  // never leak into the sitemap.
+  const blogPosts = await getBlogPosts(new URLSearchParams({ pageSize: "24" }));
+  const blogPostUrls: MetadataRoute.Sitemap = (blogPosts?.items ?? []).map((post) => ({
+    url: `${base}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt || Date.now()),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const blogCategories = await getBlogCategories();
+  const blogCategoryUrls: MetadataRoute.Sitemap = blogCategories
+    .filter((c) => c.articleCount > 0)
+    .map((c) => ({
+      url: `${base}/blog/category/${c.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    }));
+
+  return [...statics, ...categoryUrls, ...productUrls, ...customPageUrls, ...blogPostUrls, ...blogCategoryUrls];
 }

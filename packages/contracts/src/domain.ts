@@ -985,7 +985,7 @@ export interface PublicStoreSettings {
  */
 
 export type CmsDocumentBlock =
-  | { type: "heading"; text: string; level?: 2 | 3 }
+  | { type: "heading"; text: string; level?: 2 | 3 | 4 }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { title?: string; text: string }[]; ordered?: boolean; icon?: "check" | "plain" }
   | { type: "cards"; cols?: 2 | 3; items: { icon?: string; title: string; text: string }[] }
@@ -1056,6 +1056,130 @@ export interface PublicPageDoc {
   content: PageContent;
   seo?: { title?: string; description?: string; socialImage?: string };
   adminEdited?: boolean;
+}
+
+/* --------------------------------- blog ------------------------------------ */
+
+export type BlogStatus = "draft" | "published" | "scheduled";
+
+/** Per-article SEO overrides — the storefront fills every omitted field with a
+ *  sensible default derived from the article itself. */
+export interface BlogArticleSeo {
+  title?: string;
+  description?: string;
+  focusKeyword?: string;
+  canonicalUrl?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+}
+
+export interface BlogCoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
+export interface BlogArticleDoc extends BaseDoc {
+  /** Unique, drives /blog/{slug}. Uniqueness is enforced by the service. */
+  slug: string;
+  title: string;
+  /** Deck / excerpt shown on cards and the article header. */
+  subtitle?: string;
+  cover?: BlogCoverImage;
+  /** Always the "document" flavour of PageContent (structured CMS blocks). */
+  content: PageContent;
+  authorName: string;
+  categoryId?: string;
+  tags: string[];
+  status: BlogStatus;
+  /** Scheduled go-live (epoch ms). Once published, equals publishedAt. */
+  publishAt?: number;
+  publishedAt?: number;
+  featured?: boolean;
+  /** Server-computed at save (words ÷ 220 wpm, min 1). */
+  readingMinutes: number;
+  /** Public article-page views (incremented by the storefront's view ping). */
+  views: number;
+  /** Lowercase haystack (title + subtitle + tags + stripped block text) for search. */
+  searchText: string;
+  seo?: BlogArticleSeo;
+  updatedByName?: string;
+}
+
+/** Whitelisted card/listing projection of a published article. */
+export interface PublicBlogPost {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  /** Short blurb for cards: subtitle when set, else the lede's first line. */
+  excerpt?: string;
+  cover?: BlogCoverImage;
+  authorName: string;
+  categoryId?: string;
+  categoryName?: string;
+  categorySlug?: string;
+  tags: string[];
+  /** Public display date: publishAt for scheduled, publishedAt for published. */
+  publishedAt: number;
+  updatedAt: number;
+  readingMinutes: number;
+  featured: boolean;
+  views: number;
+}
+
+/** Full article for the reading page (still published/due-scheduled only). */
+export interface PublicBlogArticle extends PublicBlogPost {
+  content: PageContent;
+  seo?: BlogArticleSeo;
+}
+
+export interface BlogPostListResult {
+  items: PublicBlogPost[];
+  total: number;
+  page: number;
+  pageSize: number;
+  hasMore: boolean;
+}
+
+export interface BlogCategoryDoc extends BaseDoc {
+  slug: string;
+  name: string;
+  description?: string;
+  sortOrder: number;
+}
+
+export interface PublicBlogCategory {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+  /** Published-article count in this category. */
+  articleCount: number;
+}
+
+/** One roundtrip for the blog homepage: hero/featured + latest + popular + categories. */
+export interface BlogHomeData {
+  featured: PublicBlogPost | null;
+  latest: PublicBlogPost[];
+  popular: PublicBlogPost[];
+  categories: PublicBlogCategory[];
+  totalPublished: number;
+}
+
+export interface MediaItemDoc extends BaseDoc {
+  /** Absolute public URL (as returned by the uploader). */
+  url: string;
+  /** Path under the media root — the storage key; unique per file. */
+  storagePath: string;
+  bytes: number;
+  mimeType: string;
+  originalName?: string;
+  folder?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  uploadedByName?: string;
 }
 
 export type NavLocation = "header" | "footer-care" | "footer-legal";

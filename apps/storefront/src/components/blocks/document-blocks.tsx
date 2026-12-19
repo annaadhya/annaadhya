@@ -101,11 +101,13 @@ async function ShippingTiers() {
 function BlockCard({ block }: { block: CmsDocumentBlock }) {
   switch (block.type) {
     case "heading":
-      return block.level === 3 ? (
-        <h3 className="font-display text-xl font-semibold text-primary">{renderInline(block.text)}</h3>
-      ) : (
-        <h2 className="font-display text-2xl font-semibold text-primary">{renderInline(block.text)}</h2>
-      );
+      if (block.level === 3) {
+        return <h3 className="font-display text-xl font-semibold text-primary">{renderInline(block.text)}</h3>;
+      }
+      if (block.level === 4) {
+        return <h4 className="font-display text-lg font-semibold text-primary">{renderInline(block.text)}</h4>;
+      }
+      return <h2 className="font-display text-2xl font-semibold text-primary">{renderInline(block.text)}</h2>;
     case "paragraph":
       return <p className="text-body-md leading-relaxed text-umber-soft">{renderInline(block.text)}</p>;
     case "list": {

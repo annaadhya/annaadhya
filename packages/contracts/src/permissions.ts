@@ -28,6 +28,8 @@ export const PERMISSIONS = [
   "reports:read",
   "reports:export",
   "media:write",
+  "blog:read",
+  "blog:write",
   "team:read",
   "team:write",
   "settings:read",

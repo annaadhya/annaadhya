@@ -180,7 +180,7 @@ export interface PublicStoreSettings {
 /** Mirrors CmsDocumentBlock from @annaadhya/contracts. CMS text is structured
  *  data — the storefront renders it as React elements (never raw HTML). */
 export type CmsDocumentBlock =
-  | { type: "heading"; text: string; level?: 2 | 3 }
+  | { type: "heading"; text: string; level?: 2 | 3 | 4 }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { title?: string; text: string }[]; ordered?: boolean; icon?: "check" | "plain" }
   | { type: "cards"; cols?: 2 | 3; items: { icon?: string; title: string; text: string }[] }
@@ -226,6 +226,74 @@ export interface PublicNavigationItem {
   href: string;
   location: "header" | "footer-care" | "footer-legal";
   sortOrder: number;
+}
+
+/* ---------------------------------- blog ------------------------------------ */
+
+/** Mirrors the public blog projections from @annaadhya/contracts. */
+
+export interface BlogCoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
+export interface PublicBlogPost {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  excerpt?: string;
+  cover?: BlogCoverImage;
+  authorName: string;
+  categoryId?: string;
+  categoryName?: string;
+  categorySlug?: string;
+  tags: string[];
+  publishedAt: number;
+  updatedAt: number;
+  readingMinutes: number;
+  featured: boolean;
+  views: number;
+}
+
+export interface PublicBlogArticle extends PublicBlogPost {
+  content: PageContent;
+  seo?: {
+    title?: string;
+    description?: string;
+    focusKeyword?: string;
+    canonicalUrl?: string;
+    ogTitle?: string;
+    ogDescription?: string;
+    ogImage?: string;
+  };
+  related: PublicBlogPost[];
+  older: PublicBlogPost | null;
+  newer: PublicBlogPost | null;
+}
+
+export interface BlogPostListResult {
+  items: PublicBlogPost[];
+  total: number;
+  page: number;
+  pageSize: number;
+  hasMore: boolean;
+}
+
+export interface PublicBlogCategory {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+  articleCount: number;
+}
+
+export interface BlogHomeData {
+  featured: PublicBlogPost | null;
+  latest: PublicBlogPost[];
+  popular: PublicBlogPost[];
+  categories: PublicBlogCategory[];
+  totalPublished: number;
 }
 
 /** Response of GET /homepage — section overrides; empty = approved default. */

@@ -512,10 +512,14 @@ function BlockCard({
               className="h-9 py-0 text-[13px]"
               value={String(block.level ?? 2)}
               disabled={disabled}
-              onChange={(e) => onChange({ ...block, level: Number(e.target.value) === 3 ? 3 : 2 })}
+              onChange={(e) => {
+                const parsed = Number(e.target.value);
+                onChange({ ...block, level: parsed === 3 || parsed === 4 ? parsed : 2 });
+              }}
             >
               <option value="2">H2</option>
               <option value="3">H3</option>
+              <option value="4">H4</option>
             </Select>
           </MiniField>
         </div>

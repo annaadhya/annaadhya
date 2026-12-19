@@ -28,6 +28,8 @@ import { CustomersService } from "./modules/customers/customers.service";
 import { DashboardService } from "./modules/dashboard/dashboard.service";
 import { ReportsService } from "./modules/reports/reports.service";
 import { MediaService } from "./modules/media/media.service";
+import { MediaLibraryService } from "./modules/media/media-library.service";
+import { BlogService } from "./modules/blog/blog.service";
 import { TeamService } from "./modules/team/team.service";
 import { NewsletterService } from "./modules/newsletter/newsletter.service";
 import { ContactService } from "./modules/contact/contact.service";
@@ -52,6 +54,7 @@ import {
   TeamController,
 } from "./modules/admin.controllers";
 import { NewsletterController } from "./modules/newsletter/newsletter.controller";
+import { PublicBlogController, AdminBlogController } from "./modules/blog/blog.controllers";
 import { ContactController } from "./modules/contact/contact.controller";
 import { HealthController } from "./modules/health/health.controller";
 
@@ -99,6 +102,8 @@ const paymentProviderFactories: Provider[] = [
     HealthController,
     NewsletterController,
     ContactController,
+    PublicBlogController,
+    AdminBlogController,
   ],
   providers: [
     ...dataProviders,
@@ -129,6 +134,8 @@ const paymentProviderFactories: Provider[] = [
     DashboardService,
     ReportsService,
     MediaService,
+    MediaLibraryService,
+    BlogService,
     TeamService,
     NewsletterService,
     ContactService,

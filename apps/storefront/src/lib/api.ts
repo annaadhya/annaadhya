@@ -2,11 +2,15 @@
  *  (API_URL, injected at runtime); browsers call the same origin, so the default is
  *  the relative /api/v1 prefix which the platform rewrite routes to the api service. */
 import type {
+  BlogHomeData,
+  BlogPostListResult,
   CategoryDoc,
   CategoryOverview,
   HomepageDoc,
   Page,
   ProductWithVariantsShape,
+  PublicBlogArticle,
+  PublicBlogCategory,
   PublicNavigationItem,
   PublicPageDoc,
   PublicStoreSettings,
@@ -188,4 +192,25 @@ export async function getNavigationConfigured(): Promise<NavConfiguredCounts | n
 
 export async function getHomepageConfig(): Promise<HomepageDoc | null> {
   return apiGet<HomepageDoc>("/homepage", 60, ["cms", "homepage"]);
+}
+
+/* ---------------------------------- blog ------------------------------------ */
+
+/** Journal reads are tagged `blog` (+`cms`) so the API's article mutations
+ *  refresh them on demand; the revalidate window below is the safety net. */
+
+export async function getBlogHome(): Promise<BlogHomeData | null> {
+  return apiGet<BlogHomeData>("/blog/home", 60, ["cms", "blog"]);
+}
+
+export async function getBlogPosts(params: URLSearchParams): Promise<BlogPostListResult | null> {
+  return apiGet<BlogPostListResult>(`/blog/posts?${params.toString()}`, 60, ["cms", "blog"]);
+}
+
+export async function getBlogPost(slug: string): Promise<PublicBlogArticle | null> {
+  return apiGet<PublicBlogArticle>(`/blog/posts/${encodeURIComponent(slug)}`, 60, ["cms", "blog"]);
+}
+
+export async function getBlogCategories(): Promise<PublicBlogCategory[]> {
+  return (await apiGet<PublicBlogCategory[]>("/blog/categories", 120, ["cms", "blog"])) ?? [];
 }

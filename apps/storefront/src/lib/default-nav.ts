@@ -12,4 +12,5 @@ export const DEFAULT_NAV = [
   { href: "/category/dry-fruits", label: "Dry Fruits" },
   { href: "/category/gift-boxes", label: "Gift Hampers" },
   { href: "/about", label: "Our Story" },
+  { href: "/blog", label: "Journal" },
 ];

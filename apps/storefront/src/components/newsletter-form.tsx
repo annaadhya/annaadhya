@@ -17,7 +17,7 @@ type FormState =
   | { kind: "done"; alreadySubscribed: boolean }
   | { kind: "error"; message: string };
 
-export function NewsletterForm({ variant = "hero" }: { variant?: "hero" | "footer" }) {
+export function NewsletterForm({ variant = "hero", source }: { variant?: "hero" | "footer"; source?: string }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<FormState>({ kind: "idle" });
 
@@ -32,7 +32,7 @@ export function NewsletterForm({ variant = "hero" }: { variant?: "hero" | "foote
     try {
       const res = await apiPost<SubscribeResponse>("/newsletter/subscribe", {
         email: value,
-        source: variant === "hero" ? "homepage-hero" : "footer",
+        source: source ?? (variant === "hero" ? "homepage-hero" : "footer"),
       });
       setState({ kind: "done", alreadySubscribed: res.alreadySubscribed });
     } catch (err) {

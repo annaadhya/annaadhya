@@ -599,3 +599,68 @@ export function IconCircleAlert(p: IconProps) {
     </svg>
   );
 }
+
+export function IconBookOpen(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <path d="M12 6.5C10.6 5.2 8.5 4.5 5.5 4.5c-.6 0-1 .4-1 1v12c0 .6.4 1 1 1 3 0 5.1.7 6.5 2 1.4-1.3 3.5-2 6.5-2 .6 0 1-.4 1-1v-12c0-.6-.4-1-1-1-3 0-5.1.7-6.5 2Z" />
+      <path d="M12 6.5v14" />
+    </svg>
+  );
+}
+
+export function IconTag(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <path d="M12.6 3H20a1 1 0 0 1 1 1v7.4a2 2 0 0 1-.6 1.4l-7.8 7.8a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1 0-2.8l7.8-7.8A2 2 0 0 1 12.6 3Z" />
+      <circle cx="16.5" cy="7.5" r="1.2" />
+    </svg>
+  );
+}
+
+export function IconTrendingUp(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <path d="m3 17 6-6 4 4 8-8" />
+      <path d="M15 7h6v6" />
+    </svg>
+  );
+}
+
+export function IconLink2(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+      <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+      <path d="M8 12h8" />
+    </svg>
+  );
+}
+
+export function IconArrowLeft(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <path d="M19 12H5" />
+      <path d="m11 18-6-6 6-6" />
+    </svg>
+  );
+}
+
+export function IconEye(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </svg>
+  );
+}
+
+export function IconCalendarPlus(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M8 3v4M16 3v4M3 10h18" />
+      <path d="M12 13v6M9 16h6" />
+    </svg>
+  );
+}

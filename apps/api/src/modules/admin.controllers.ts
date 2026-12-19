@@ -14,6 +14,7 @@ import {
   inventoryThresholdsSchema,
   lowStockQuerySchema,
   mediaUploadSchema,
+  mediaItemUpdateSchema,
   purchaseCancelSchema,
   purchaseLedgerQuerySchema,
   purchasePaymentSchema,
@@ -38,6 +39,7 @@ import {
   type InventoryThresholdsDto,
   type LowStockQueryDto,
   type MediaUploadDto,
+  type MediaItemUpdateDto,
   type OrderStatus,
   type PaymentProviderName,
   type PaymentStatus,
@@ -65,6 +67,7 @@ import { ExpensesService } from "./expenses/expenses.service";
 import { DashboardService } from "./dashboard/dashboard.service";
 import { EXPORT_TYPES, ReportsService, type ExportType } from "./reports/reports.service";
 import { MediaService, requestOrigin } from "./media/media.service";
+import { MediaLibraryService } from "./media/media-library.service";
 import { badRequest } from "@annaadhya/data-core";
 import { TeamService } from "./team/team.service";
 import { SettingsService } from "./settings/settings.service";
@@ -673,6 +676,7 @@ interface MediaUploadRequest {
 export class MediaController {
   constructor(
     private readonly media: MediaService,
+    private readonly library: MediaLibraryService,
     private readonly audit: AuditService,
   ) {}
 
@@ -712,6 +716,9 @@ export class MediaController {
       folder: dto.folder,
       requestOrigin: requestOrigin(request.headers, request.protocol, request.hostname),
     });
+    // Library registration: dimensions parsed from the buffer, so the media
+    // library can show file info without a dependency on client metadata.
+    await this.library.recordUpload(stored, file.originalname, dto.folder, file.buffer, actor.displayName);
     await this.audit.record({
       actor,
       action: "media.uploaded",
@@ -720,6 +727,51 @@ export class MediaController {
       summary: `Uploaded ${file.originalname} (${stored.bytes} bytes) to self-hosted media storage`,
     });
     return stored;
+  }
+
+  /** Media library listing — every stored image with file info + alt text. */
+  @Get()
+  @Protected("media:write")
+  @RequirePermissions("media:write")
+  async list(@Query("search") search?: string) {
+    return this.library.list({ search });
+  }
+
+  /** Update alt text (the only editable library field). */
+  @Patch(":id")
+  @Protected("media:write")
+  @RequirePermissions("media:write")
+  async updateAlt(
+    @Param("id") id: string,
+    @Body(new ZodValidationPipe(mediaItemUpdateSchema)) dto: MediaItemUpdateDto,
+    @CurrentUser() actor: AuthPrincipal,
+  ) {
+    const result = await this.library.updateAlt(id, dto.alt);
+    await this.audit.record({
+      actor,
+      action: "media.alt_updated",
+      targetType: "media",
+      targetId: result.storagePath,
+      summary: `Updated alt text for ${result.originalName ?? result.storagePath}`,
+    });
+    return result;
+  }
+
+  /** Delete a media file + its library entry — refused while anything references it. */
+  @Delete(":id")
+  @Protected("media:write")
+  @RequirePermissions("media:write")
+  async remove(@Param("id") id: string, @CurrentUser() actor: AuthPrincipal) {
+    const existing = await this.library.getById(id);
+    const result = await this.library.remove(id);
+    await this.audit.record({
+      actor,
+      action: "media.deleted",
+      targetType: "media",
+      targetId: existing.storagePath,
+      summary: `Deleted ${existing.originalName ?? existing.storagePath} from the media library`,
+    });
+    return result;
   }
 }
 

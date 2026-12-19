@@ -5,4 +5,5 @@ export * from "./domain";
 export * from "./api";
 export * from "./dto/catalogue";
 export * from "./dto/admin";
+export * from "./dto/blog";
 export * from "./cms-design";

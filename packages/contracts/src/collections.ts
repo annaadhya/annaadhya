@@ -28,6 +28,9 @@ export const COLLECTIONS = {
   pages: "pages",
   navigationItems: "navigationItems",
   homepage: "homepage",
+  blogArticles: "blogArticles",
+  blogCategories: "blogCategories",
+  mediaItems: "mediaItems",
 } as const;
 
 export type CollectionName = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];

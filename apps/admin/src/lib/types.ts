@@ -965,7 +965,7 @@ export type ExportType = (typeof EXPORT_TYPES)[number];
 /** Mirrors the CMS types in @annaadhya/contracts (client-safe subset). */
 
 export type CmsDocumentBlock =
-  | { type: "heading"; text: string; level?: 2 | 3 }
+  | { type: "heading"; text: string; level?: 2 | 3 | 4 }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { title?: string; text: string }[]; ordered?: boolean; icon?: "check" | "plain" }
   | { type: "cards"; cols?: 2 | 3; items: { icon?: string; title: string; text: string }[] }
@@ -1015,6 +1015,70 @@ export interface PageDoc extends BaseDoc {
 }
 
 export type NavLocation = "header" | "footer-care" | "footer-legal";
+
+/* ---------------------------------- blog ------------------------------------ */
+
+/** Mirrors the blog types in @annaadhya/contracts (client-safe subset). */
+
+export type BlogStatus = "draft" | "published" | "scheduled";
+
+export interface BlogArticleSeo {
+  title?: string;
+  description?: string;
+  focusKeyword?: string;
+  canonicalUrl?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+}
+
+export interface BlogCoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
+export interface BlogArticleDoc extends BaseDoc {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  cover?: BlogCoverImage;
+  /** Always the "document" flavour (structured CMS blocks). */
+  content: CmsPageContent;
+  authorName: string;
+  categoryId?: string;
+  tags: string[];
+  status: BlogStatus;
+  publishAt?: number;
+  publishedAt?: number;
+  featured?: boolean;
+  readingMinutes: number;
+  views: number;
+  searchText: string;
+  seo?: BlogArticleSeo;
+  updatedByName?: string;
+}
+
+export interface BlogCategoryDoc extends BaseDoc {
+  slug: string;
+  name: string;
+  description?: string;
+  sortOrder: number;
+}
+
+export interface MediaItemDoc extends BaseDoc {
+  url: string;
+  storagePath: string;
+  bytes: number;
+  mimeType: string;
+  originalName?: string;
+  folder?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  uploadedByName?: string;
+}
+
 
 export interface NavigationItemDoc extends BaseDoc {
   location: NavLocation;

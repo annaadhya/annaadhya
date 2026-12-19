@@ -677,7 +677,8 @@ export const cmsBlockSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("heading"),
     text: cmsText(500),
-    level: z.union([z.literal(2), z.literal(3)]).optional(),
+    // Levels 2-4 (H1 is the page/article title itself; block headings start at H2).
+    level: z.union([z.literal(2), z.literal(3), z.literal(4)]).optional(),
   }),
   z.object({ type: z.literal("paragraph"), text: cmsText(8000) }),
   z.object({

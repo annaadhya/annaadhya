@@ -76,6 +76,7 @@ export function Footer({
             <h4 className="font-display mb-space-md text-[1.25rem] font-semibold text-umber">Explore</h4>
             <ul className="space-y-space-sm text-body-sm text-umber-soft">
               <li><Link className="transition-colors hover:text-primary" href="/shop">Shop All</Link></li>
+              <li><Link className="transition-colors hover:text-primary" href="/blog">Journal</Link></li>
               {categories.map((c) => (
                 <li key={c.slug}>
                   <Link className="transition-colors hover:text-primary" href={`/category/${c.slug}`}>
